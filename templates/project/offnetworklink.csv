@@ -1,0 +1,3 @@
+sourceTypeID,vehiclePopulation,startFraction,extendedIdleFraction,parkedVehicleFraction
+21,200,0.1,,0.8
+31,150,0.1,,0.8
