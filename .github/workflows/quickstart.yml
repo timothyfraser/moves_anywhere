@@ -12,6 +12,12 @@ on:
       - "docs/**"
       - ".github/workflows/quickstart.yml"
       - ".github/scripts/**"
+      - "CLAUDE.md"
+      - "AGENTS.md"
+      - ".claude/**"
+      - "templates/**"
+      - "examples/**"
+      - "tests/**"
   workflow_dispatch:
 
 permissions:
@@ -48,6 +54,15 @@ jobs:
 
       - name: Run the README quick start
         run: bash .github/scripts/quickstart_from_readme.sh
+
+      - name: Run the starter-kit checks (tests/*.sh at the repository root)
+        run: |
+          # The R template test (tests/test_templates_adapt.R) stays hand-run: it needs the adapter packages.
+          fail=0
+          for t in tests/test_input_tables.sh tests/test_templates.sh tests/test_examples.sh tests/test_agent_files.sh; do
+            if [ -f "$t" ]; then echo "== $t"; bash "$t" || fail=1; else echo "::warning::$t is not on this branch yet"; fi
+          done
+          exit $fail
 
       - name: Check relative links and anchors
         run: python3 -I .github/scripts/check_links.py
