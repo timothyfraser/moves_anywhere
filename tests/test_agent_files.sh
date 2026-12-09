@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 
 # Paths written on other branches of the same release (pull requests 1 and 2). A link to one of these that
 # does not exist yet is reported as "pending (other branch)", not as a failure. Delete this list once they merge.
-PENDING="docs/input_tables.csv docs/README_troubleshooting.md templates examples"
+PENDING=""
 
 FILES="CLAUDE.md AGENTS.md $(ls .claude/skills/*/SKILL.md)"
 fail=0
