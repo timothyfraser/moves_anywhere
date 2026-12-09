@@ -90,5 +90,8 @@ wrong: [`ma-troubleshoot`](.claude/skills/ma-troubleshoot/SKILL.md).
 | Example runs | [`examples/`](examples/) |
 | What a replication kit is and how to rerun one | [`docs/REPLICATION_KIT.md`](docs/REPLICATION_KIT.md) |
 | Every `parameters.json` key (county) | [`docs/README_county_runs.md`](docs/README_county_runs.md) |
+| Pollutant IDs and names (98 is CO2 equivalent) | [Pollutant IDs](docs/README_county_runs.md#pollutant-ids) |
+| How to find a county's FIPS code | [Finding a county's FIPS code](docs/README_county_runs.md#finding-a-countys-fips-code) |
+| Drawing a place box on a map (CAT only) | [Drawing the box](docs/README_link_sources.md#drawing-the-box) |
 | Every `parameters.json` key (project), link tables | [`docs/README_project_scale.md`](docs/README_project_scale.md) |
 | What the run manifest says | [`docs/RUN_MANIFEST.md`](docs/RUN_MANIFEST.md) |

@@ -14,7 +14,7 @@ with their own tables ([`moves-anywhere`](../moves-anywhere/SKILL.md)).
 - All CAT API pages: [API pages](https://cat-apps.com/#/api-docs). Key: one click on the [account page](https://cat-apps.com/#/account).
 - The image: [Docker Hub](https://hub.docker.com/r/tmf77/moves-anywhere), tag `v3`.
 
-## The Adapt API: default input tables for any county
+## CAT's Adapt API: default input tables for any county
 
 Public, no key. The list of tables: [Adapt API reference](https://cat-apps.com/cat-adapt/__docs__/). Three
 worked addresses (change the county code, year, month, day and hour):

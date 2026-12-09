@@ -11,6 +11,7 @@ Part of the MOVES Anywhere guides: see the [index](README.md).
 |----|----|
 | [Settings (`parameters.json`)](#settings-parametersjson) | Every key: meaning, allowed values, default |
 | [The `by` codes](#the-by-codes) | What each code 1 to 16 groups by |
+| [Pollutant IDs](#pollutant-ids) | The MOVES pollutant codes with their names (98 is CO2 equivalent) |
 | [What comes back](#what-comes-back) | `data.csv`, column by column, with two real rows |
 | [Emission rates](#emission-rates) | Asking for rates, and the tables a rate run writes |
 | [Not supported](#not-supported) | State and national runs |
@@ -40,6 +41,10 @@ Part of the MOVES Anywhere guides: see the [index](README.md).
 
 Keys not in this table are not read by the image. <!-- source: search of moves_anywhere/scripts for other parameters.json keys: none found in task_postprocess.R, task_get_data.R, manifest_fields.py, task_launch_moves.sh -->
 
+### Finding a county's FIPS code
+
+`geoid` is the county's 5-digit FIPS code: two digits for the state, then three for the county (Tompkins County, NY is `36109`). Look it up in the Census Bureau's [ANSI and FIPS codes](https://www.census.gov/library/reference/code-lists/ansi.html), under "County and County Equivalents". <!-- checked 2026-12-08 -->
+
 ## The `by` codes
 
 Each code gives one grouping of the results. A code groups emissions and activity by the columns in its row and sums over the rest. The other grouping columns in `data.csv` are `NA` for that code. <!-- source: catr/R/get_bycats.R:8-26; catr/R/process_emissions.R:41-60 -->
@@ -60,6 +65,32 @@ Each code gives one grouping of the results. A code groups emissions and activit
 <!-- source: catr/R/get_bycats.R:8-25 -->
 
 All 16 codes are traced in `catr/R/get_bycats.R`.
+
+## Pollutant IDs
+
+The `pollutant` key, `custom_rs(.pollutants = ...)` and the `pollutant` column of `data.csv` and `linkdata.csv` all use MOVES's pollutant IDs. The names are MOVES's own, as written in the shipped run files. <!-- source: pollutantname attributes in moves_anywhere/inputs_ny/rs_custom.xml, examples/*/inputs/rs_custom.xml, catr/volume/rs_custom.xml -->
+
+"County" marks the 12 that `custom_rs()` asks for by default; "project" marks the 21 a project run asks for by default. <!-- source: catr/R/custom_rs.R:60; moves_anywhere/scripts/project_parameters.R:26-27 -->
+
+| ID | MOVES name | Default in | | ID | MOVES name | Default in |
+|----|----|----|----|----|----|----|
+| 1 | Total Gaseous Hydrocarbons | project | | 90 | Atmospheric CO2 | project |
+| 2 | Carbon Monoxide (CO) | county, project | | 91 | Total Energy Consumption | project |
+| 3 | Oxides of Nitrogen (NOx) | county, project | | 98 | CO2 Equivalent | county, project |
+| 5 | Methane (CH4) | project | | 100 | Primary Exhaust PM10 - Total | county, project |
+| 6 | Nitrous Oxide (N2O) | project | | 106 | Primary PM10 - Brakewear Particulate | county, project |
+| 31 | Sulfur Dioxide (SO2) | county, project | | 107 | Primary PM10 - Tirewear Particulate | county, project |
+| 32 | Nitrogen Oxide (NO) | project | | 110 | Primary Exhaust PM2.5 - Total | county, project |
+| 33 | Nitrogen Dioxide (NO2) | county, project | | 112 | Elemental Carbon | project |
+| 79 | Non-Methane Hydrocarbons | | | 115 | Sulfate Particulate | project |
+| 87 | Volatile Organic Compounds | county | | 116 | Primary PM2.5 - Brakewear Particulate | county, project |
+| | | | | 117 | Primary PM2.5 - Tirewear Particulate | county, project |
+| | | | | 118 | Composite - NonECPM | project |
+| | | | | 119 | H2O (aerosol) | project |
+
+PM2.5 from vehicles comes in three IDs: exhaust 110, brake wear 116 and tire wear 117. Ask for all three when a user says "PM2.5" without saying exhaust only. PM10 is the same with 100, 106 and 107.
+
+`custom_rs()` adds the pollutants MOVES needs to compute the ones you ask for: 98 brings 90, 91, 6, 5 and 1; 110 brings 118, 112, 119 and 115. <!-- source: catr/R/get_polprocesses.R:148-153,219-226 --> `data.csv` keeps every pollutant MOVES wrote, so filter on the `pollutant` column. <!-- source: moves_anywhere/scripts/task_get_data.R:56 -->
 
 ## What comes back
 

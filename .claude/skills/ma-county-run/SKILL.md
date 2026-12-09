@@ -20,7 +20,7 @@ or states and the nation (not supported).
 Follow the [README quick start](../../../README.md#quick-start) exactly; it runs in CI on every pull request.
 
 1. Write the run file with `catr::custom_rs()` (county code `.geoid`, `.year`, `.path`). Install `catr` as the
-   README says.
+   README says. No county code yet? [Find one](../../../docs/README_county_runs.md#finding-a-countys-fips-code).
 2. Write `inputs/parameters.json`. Every key: [Settings](../../../docs/README_county_runs.md#settings-parametersjson).
    Keep `geoid`, `year` and `pollutant` the same as in the run file.
 3. Add any tables the user has (see [`ma-custom-inputs`](../ma-custom-inputs/SKILL.md)). None is fine.
@@ -34,6 +34,7 @@ bash moves_anywhere/run.sh inputs
 
 - `data.csv` appears beside the inputs: [what comes back](../../../docs/README_county_runs.md#what-comes-back).
 - The `by` list in `parameters.json` chooses how rows are split: [the `by` codes](../../../docs/README_county_runs.md#the-by-codes).
+- The `pollutant` column holds MOVES codes (98 is CO2 equivalent): [pollutant IDs](../../../docs/README_county_runs.md#pollutant-ids).
 - The run finished only if `run_manifest.json` says so: [the run manifest](../../../docs/RUN_MANIFEST.md).
 - A finished county run to compare with: [`examples/`](../../../examples/README.md).
 

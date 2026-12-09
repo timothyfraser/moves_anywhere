@@ -40,6 +40,6 @@ Files for `hotellinghoursperday`, `hotellinghourfraction`, `hotellingagefraction
 
 **Results "differ" between two runs.** The run id and timestamps differ, so file hashes differ. Compare the sums of `data.csv` by key, or its `sha256` in the manifest, instead.
 
-**The run is slow.** A county run takes a few minutes. Fewer pollutants is the biggest saving, and each project link adds about a minute.
+**The run is slow.** A county run takes a few minutes. Fewer pollutants is the biggest saving, and each project link adds about a minute. How much time a short pollutant list saves on a county run has not been measured, so do not promise a figure. The codes, and what each brings in: [pollutant IDs](README_county_runs.md#pollutant-ids).
 
 **I asked for a state or the nation.** Not supported. Run counties one at a time.

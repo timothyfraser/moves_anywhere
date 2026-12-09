@@ -35,6 +35,7 @@ moved it by under about 3%. Spend the user's effort in that order.
 
 Ask only for what the user needs; the `pollutant` key lists MOVES pollutant codes:
 [Settings](../../../docs/README_county_runs.md#settings-parametersjson). Keep it equal to the run file.
+Codes and names, and the three PM2.5 codes: [pollutant IDs](../../../docs/README_county_runs.md#pollutant-ids).
 
 ## Do not
 

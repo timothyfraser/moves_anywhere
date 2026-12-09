@@ -20,7 +20,7 @@ description: Use to run MOVES Anywhere at project scale (beta) - specific road l
 | The user has | Put in the folder | Guide |
 |---|---|---|
 | Their own road links | `link.csv`, `parameters.json`, any other link tables | [What you put in the folder](../../../docs/README_project_scale.md#what-you-put-in-the-folder) |
-| Only a place | `parameters.json` with a `place` box (`"west,south,east,north"`) and optionally `max_links` | [Building links](../../../docs/README_link_sources.md) |
+| Only a place | `parameters.json` with a `place` box (`"west,south,east,north"`) and optionally `max_links` | [Building links](../../../docs/README_link_sources.md); [drawing the box](../../../docs/README_link_sources.md#drawing-the-box) is in CAT only |
 
 Blank link tables with example rows: [`templates/project/`](../../../templates/README.md). Start from the worked
 folder [`moves_anywhere/inputs_project/`](../../../moves_anywhere/inputs_project/) as the README's Option A says.
@@ -29,6 +29,7 @@ folder [`moves_anywhere/inputs_project/`](../../../moves_anywhere/inputs_project
 
 1. Write `parameters.json`. Every key, allowed values and the message when a value is refused:
    [`parameters.json` for a project run](../../../docs/README_project_scale.md#parametersjson-for-a-project-run).
+   County code: [find one](../../../docs/README_county_runs.md#finding-a-countys-fips-code).
 2. Convert the user's time to MOVES's hour: hour 8 is 7:00 to 7:59, so 5 to 6 pm is hour 18.
 3. One run is one hour. For several hours, make one folder per hour.
 4. For a place box, `max_links` sets the link limit: [the link limit](../../../docs/README_link_sources.md#the-link-limit).
