@@ -80,7 +80,7 @@ python3 -I .github/scripts/check_paragraphs.py $FILES || fail=1
 grep -q "CLAUDE.md" AGENTS.md || bad "AGENTS.md does not mention CLAUDE.md"
 
 n=$(ls .claude/skills/*/SKILL.md | wc -l)
-[ "$n" -eq 7 ] || bad "expected 7 skills, found $n"
+[ "$n" -eq 8 ] || bad "expected 8 skills, found $n"
 
 if [ "$fail" -eq 0 ]; then echo "test_agent_files: all checks pass"; else echo "test_agent_files: FAILED"; fi
 exit "$fail"
