@@ -25,6 +25,7 @@ State and national runs are not supported. The [main README](../README.md#quick-
 | [Link sources (beta)](README_link_sources.md) | How `links.sh` builds project-scale links from federal road and elevation data, and its limits. |
 | [The pipeline scripts](README_scripts.md) | What happens inside the container, step by step. Generated from the script headers. |
 | [The run manifest](RUN_MANIFEST.md) | How to read `run_manifest.json`, the file that says a run finished. |
+| [Troubleshooting](README_troubleshooting.md) | How to tell what happened to a run, and each message with its cause and fix. |
 | [Run tickets](RUN_TICKET.md) | How to run MOVES Anywhere from your own cloud service. |
 | [The replication kit](REPLICATION_KIT.md) | How to rerun a result on a stock MOVES install. |
 | [The `catr` package](README_catr.md) | Writing runspecs and reading results in R. |

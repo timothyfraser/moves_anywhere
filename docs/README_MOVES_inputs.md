@@ -17,7 +17,7 @@ The full list is [`input_tables.csv`](input_tables.csv): one row per table, with
 - **Dropped:** `starts`, `startshourfraction`, `startsperday` and `startsperdaypervehicle`. The log prints `imported custom table`, but the table is not written for MOVES, so the run is unchanged.
 - **Ignored:** `hotellinghoursperday`, `hotellinghourfraction`, `hotellingagefraction`, `hotellingmonthadjust`, and the other tables marked `no: ignored` in the list. Only `hotellingactivitydistribution` changes hotelling.
 
-A real run of `v3.2.0` with a `startsperdaypervehicle.csv` and a `hotellinghoursperday.csv` gave the same starts, idle hours and emissions as a run without them.
+A real run of `v3.2.0` with a `startsperdaypervehicle.csv` and a `hotellinghoursperday.csv` gave the same starts, idle hours and emissions as a run without them. See [troubleshooting](README_troubleshooting.md).
 
 ## Optional Tables for EPA MOVES's County Data Manager, *listed by MOVES Menu*
 
