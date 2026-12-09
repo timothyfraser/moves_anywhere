@@ -27,6 +27,7 @@ for specific roads. **Not for** state or national totals (not supported), or for
 | Yearly totals for a county | county | [`ma-county-run`](../ma-county-run/SKILL.md) |
 | Grams per mile, per start, per vehicle | county rates | [`ma-rate-run`](../ma-rate-run/SKILL.md) |
 | Specific roads or a parking lot, one hour | project | [`ma-project-run`](../ma-project-run/SKILL.md) |
+| Many counties, years or scenarios | any, in a batch | [`ma-batch-runs`](../ma-batch-runs/SKILL.md) |
 
 4. **"Where does my data go?"** Use [`ma-custom-inputs`](../ma-custom-inputs/SKILL.md).
 5. **A run failed or the numbers look wrong?** Use [`ma-troubleshoot`](../ma-troubleshoot/SKILL.md).

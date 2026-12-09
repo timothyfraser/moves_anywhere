@@ -60,7 +60,8 @@ Skill for this choice: [`moves-anywhere`](.claude/skills/moves-anywhere/SKILL.md
 | Project for a place | `parameters.json` with a `place` box | built links and `linkdata.csv` | [`ma-project-run`](.claude/skills/ma-project-run/SKILL.md) |
 
 "Where does my data go?": [`ma-custom-inputs`](.claude/skills/ma-custom-inputs/SKILL.md). A run failed or looks
-wrong: [`ma-troubleshoot`](.claude/skills/ma-troubleshoot/SKILL.md).
+wrong: [`ma-troubleshoot`](.claude/skills/ma-troubleshoot/SKILL.md). Many runs (counties, years, scenarios):
+[`ma-batch-runs`](.claude/skills/ma-batch-runs/SKILL.md).
 
 ## Rules
 
@@ -99,3 +100,4 @@ wrong: [`ma-troubleshoot`](.claude/skills/ma-troubleshoot/SKILL.md).
 | Drawing a place box on a map (CAT only) | [Drawing the box](docs/README_link_sources.md#drawing-the-box) |
 | Every `parameters.json` key (project), link tables | [`docs/README_project_scale.md`](docs/README_project_scale.md) |
 | What the run manifest says | [`docs/RUN_MANIFEST.md`](docs/RUN_MANIFEST.md) |
+| Running many runs: ledger, resume rules, combining | [`ma-batch-runs`](.claude/skills/ma-batch-runs/SKILL.md) |
