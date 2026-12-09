@@ -23,6 +23,17 @@ worked addresses (change the county code, year, month, day and hour):
 - Project defaults for one hour: <https://cat-apps.com/cat-adapt/adapt/project/defaults?geoid=13121&year=2022&month=7&day=weekday&hour=8>
 - Every county table as one zip file: <https://cat-apps.com/cat-adapt/adapt/all?geoid=13121&year=2022&format=zip>
 
+The routes, as the reference page listed them on 2026-12-08 (`/cat-adapt/adapt/<route>`):
+
+- **County tables**, each with `geoid` and `year`, each named after its table: `fuelformulation`, `fuelsupply`,
+  `fuelusagefraction`, `avft`, `sourcetypeyear`, `sourcetypeyearvmt`, `dayvmtfraction`, `hourvmtfraction`,
+  `monthvmtfraction`, `sourcetypeagedistribution`, `avgspeeddistribution`, `roadtypedistribution`,
+  `hotellingactivitydistribution`, `totalidlefraction`, `imcoverage`, `zonemonthhour` (weather).
+- `starts` gives the five starts tables; `ids` the identifier tables (year, county, state, zone).
+- `all` gives every county table (`format=zip` for one file).
+- **Project:** `project/defaults` (county, year, month, day, hour) and `project/links`, which builds a link
+  table for one small box (`place`, at most 0.05 degrees a side; `max_links` up to 40).
+
 Save a table as `<table>.csv`, edit it, and put it in the inputs folder (see [`ma-custom-inputs`](../ma-custom-inputs/SKILL.md)).
 
 ## The CAT data API and moveslite

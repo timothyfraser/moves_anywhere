@@ -10,9 +10,9 @@ A county run estimates emissions for a whole county over a year. A project run (
 
 Terms used below:
 
-- A link's **road type** is the MOVES code for the kind of road: 4 is an urban freeway, 5 is an urban arterial.
+- A link's **road type** is the MOVES code for the kind of road: 4 is an urban freeway, 5 is an urban arterial. All five: [road type IDs](README_county_runs.md#vehicle-fuel-and-road-type-ids).
 - An **off-network link** is a parking lot or truck stop: road type 1 (`roadTypeID` 1). Engines start and trucks idle there.
-- A **source type** is MOVES's vehicle type, such as passenger car or combination truck.
+- A **source type** is MOVES's vehicle type, such as passenger car (21) or combination long-haul truck (62). All 13: [vehicle type IDs](README_county_runs.md#vehicle-fuel-and-road-type-ids).
 - An **operating mode** is how the engine is working: idling, cruising in a speed band, or braking.
 - **Soak time** is how long the engine was off before it started. A longer soak means a colder start and more emissions.
 

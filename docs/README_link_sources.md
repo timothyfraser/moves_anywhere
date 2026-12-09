@@ -116,7 +116,7 @@ Every value on every link has a label in `link_sources.csv`.
 
 ## Road type
 
-MOVES has five road types: off-network (1), rural restricted (2), rural unrestricted (3), urban restricted (4) and urban unrestricted (5). The command assigns only the four on-road types, 2 to 5, because HPMS sections are roads; off-network links (road type 1, such as a parking lot) are not built from HPMS.
+MOVES has five [road types](README_county_runs.md#vehicle-fuel-and-road-type-ids), 1 to 5. The command assigns only the four on-road types, 2 to 5, because HPMS sections are roads; off-network links (road type 1, such as a parking lot) are not built from HPMS.
 
 "Restricted" means access is controlled, as on a freeway. The command decides from the HPMS functional class and, for class 2, the access-control code.
 

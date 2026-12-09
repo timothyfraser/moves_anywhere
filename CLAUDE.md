@@ -91,6 +91,10 @@ wrong: [`ma-troubleshoot`](.claude/skills/ma-troubleshoot/SKILL.md).
 | What a replication kit is and how to rerun one | [`docs/REPLICATION_KIT.md`](docs/REPLICATION_KIT.md) |
 | Every `parameters.json` key (county) | [`docs/README_county_runs.md`](docs/README_county_runs.md) |
 | Pollutant IDs and names (98 is CO2 equivalent) | [Pollutant IDs](docs/README_county_runs.md#pollutant-ids) |
+| Asking `custom_rs()` for fewer pollutants | [Asking for fewer pollutants](docs/README_county_runs.md#asking-for-fewer-pollutants) |
+| Vehicle (source), fuel and road type IDs and names | [Vehicle, fuel and road type IDs](docs/README_county_runs.md#vehicle-fuel-and-road-type-ids) |
+| Which years a county run takes | [Which years](docs/README_county_runs.md#which-years) |
+| The Adapt API's routes (one per table) | [`ma-cat-api`](.claude/skills/ma-cat-api/SKILL.md#cats-adapt-api-default-input-tables-for-any-county) |
 | How to find a county's FIPS code | [Finding a county's FIPS code](docs/README_county_runs.md#finding-a-countys-fips-code) |
 | Drawing a place box on a map (CAT only) | [Drawing the box](docs/README_link_sources.md#drawing-the-box) |
 | Every `parameters.json` key (project), link tables | [`docs/README_project_scale.md`](docs/README_project_scale.md) |

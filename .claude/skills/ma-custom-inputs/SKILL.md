@@ -17,7 +17,8 @@ description: Use when the user asks where their own data goes (vehicle counts, V
 ## Steps
 
 1. Find the table in the one list, [`docs/input_tables.csv`](../../../docs/input_tables.csv): its columns, what
-   fills it when absent, and `user_file_used`.
+   fills it when absent, and `user_file_used`. Codes in `sourceTypeID`, `fuelTypeID` and `roadTypeID`:
+   [vehicle, fuel and road type IDs](../../../docs/README_county_runs.md#vehicle-fuel-and-road-type-ids).
 2. **Check `user_file_used` before you promise anything.** In 3.2.0 a user's file for the four starts tables
    and four of the five hotelling tables has no effect, and the run still finishes.
 3. Copy the matching blank from [`templates/`](../../../templates/README.md), fill it, and save it in the inputs
@@ -36,6 +37,8 @@ moved it by under about 3%. Spend the user's effort in that order.
 Ask only for what the user needs; the `pollutant` key lists MOVES pollutant codes:
 [Settings](../../../docs/README_county_runs.md#settings-parametersjson). Keep it equal to the run file.
 Codes and names, and the three PM2.5 codes: [pollutant IDs](../../../docs/README_county_runs.md#pollutant-ids).
+
+The `custom_rs(.pollutants = ...)` call: [asking for fewer pollutants](../../../docs/README_county_runs.md#asking-for-fewer-pollutants).
 
 ## Do not
 

@@ -30,7 +30,8 @@ folder [`moves_anywhere/inputs_project/`](../../../moves_anywhere/inputs_project
 1. Write `parameters.json`. Every key, allowed values and the message when a value is refused:
    [`parameters.json` for a project run](../../../docs/README_project_scale.md#parametersjson-for-a-project-run).
    County code: [find one](../../../docs/README_county_runs.md#finding-a-countys-fips-code).
-2. Convert the user's time to MOVES's hour: hour 8 is 7:00 to 7:59, so 5 to 6 pm is hour 18.
+2. Convert the user's time to MOVES's hour: hour 8 is 7:00 to 7:59, so 5 to 6 pm is hour 18. Give each link
+   its road type (1 to 5): [road type IDs](../../../docs/README_county_runs.md#vehicle-fuel-and-road-type-ids).
 3. One run is one hour. For several hours, make one folder per hour.
 4. For a place box, `max_links` sets the link limit: [the link limit](../../../docs/README_link_sources.md#the-link-limit).
 5. Run it from the repository root (the [README](../../../README.md#project-scale-runs-beta) shows both options):

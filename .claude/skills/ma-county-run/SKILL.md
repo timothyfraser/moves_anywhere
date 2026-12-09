@@ -21,6 +21,8 @@ Follow the [README quick start](../../../README.md#quick-start) exactly; it runs
 
 1. Write the run file with `catr::custom_rs()` (county code `.geoid`, `.year`, `.path`). Install `catr` as the
    README says. No county code yet? [Find one](../../../docs/README_county_runs.md#finding-a-countys-fips-code).
+   Years: [which years](../../../docs/README_county_runs.md#which-years). Fewer pollutants: `.pollutants`, see
+   [asking for fewer pollutants](../../../docs/README_county_runs.md#asking-for-fewer-pollutants).
 2. Write `inputs/parameters.json`. Every key: [Settings](../../../docs/README_county_runs.md#settings-parametersjson).
    Keep `geoid`, `year` and `pollutant` the same as in the run file.
 3. Add any tables the user has (see [`ma-custom-inputs`](../ma-custom-inputs/SKILL.md)). None is fine.

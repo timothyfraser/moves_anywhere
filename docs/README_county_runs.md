@@ -11,7 +11,8 @@ Part of the MOVES Anywhere guides: see the [index](README.md).
 |----|----|
 | [Settings (`parameters.json`)](#settings-parametersjson) | Every key: meaning, allowed values, default |
 | [The `by` codes](#the-by-codes) | What each code 1 to 16 groups by |
-| [Pollutant IDs](#pollutant-ids) | The MOVES pollutant codes with their names (98 is CO2 equivalent) |
+| [Pollutant IDs](#pollutant-ids) | The MOVES pollutant codes with their names (98 is CO2 equivalent), and how to ask for fewer |
+| [Vehicle, fuel and road type IDs](#vehicle-fuel-and-road-type-ids) | The codes in `sourceTypeID`, `fuelTypeID` and `roadTypeID` |
 | [What comes back](#what-comes-back) | `data.csv`, column by column, with two real rows |
 | [Emission rates](#emission-rates) | Asking for rates, and the tables a rate run writes |
 | [Not supported](#not-supported) | State and national runs |
@@ -28,7 +29,7 @@ Part of the MOVES Anywhere guides: see the [index](README.md).
 |----|----|----|----|----|
 | `geoid` | The county, as a FIPS code. Used to pick that county's rows and to pad the code in `data.csv`. <!-- source: moves_anywhere/scripts/task_get_data.R:139-143; catr/R/process_emissions.R:36-42,62-68 --> | A 5-digit county FIPS code, as a string (`"36109"`). Keep it the same as in your run file. <!-- source: README.md, "Quick start" step 2 --> | None in the code. | Not documented in the code. |
 | `level` | The level of the run. Decides which MOVES column becomes `geoid`. <!-- source: moves_anywhere/scripts/task_get_data.R:32-39 --> | `"county"` for a county run. The code also knows `"state"`, `"nation"`, `"zone"` and `"link"`, but see [Not supported](#not-supported). <!-- source: moves_anywhere/scripts/task_get_data.R:32-39 --> | None in the code. | Not documented in the code. |
-| `year` | The year of the run. | A year. Keep it the same as in your run file. <!-- source: README.md, "Quick start" step 2 --> | None in the code. | Recorded in the run manifest as empty. <!-- source: moves_anywhere/scripts/manifest_fields.py:106 (as_int of None returns None) -->  The image does not use it to build `data.csv`. <!-- source: moves_anywhere/scripts/task_get_data.R:50, 136-143 (year comes from the MOVES output) --> |
+| `year` | The year of the run. | 1990, or a year from 1999 to 2060 ([which years](#which-years)). Keep it the same as in your run file. <!-- source: README.md, "Quick start" step 2 --> | None in the code. | Recorded in the run manifest as empty. <!-- source: moves_anywhere/scripts/manifest_fields.py:106 (as_int of None returns None) -->  The image does not use it to build `data.csv`. <!-- source: moves_anywhere/scripts/task_get_data.R:50, 136-143 (year comes from the MOVES output) --> |
 | `pollutant` | The pollutant IDs of the run. | A list of MOVES pollutant IDs, such as `[98, 3, 87, 2, 31, 33, 110, 100, 106, 107, 116, 117]`. <!-- source: README.md, "Quick start" step 2 --> | Not applicable to this file; the run file's own default list is in `custom_rs()`. <!-- source: catr/R/custom_rs.R:60 --> | Recorded in the run manifest as an empty list. <!-- source: moves_anywhere/scripts/manifest_fields.py:97-111 --> The list is passed on, but `data.csv` is not filtered by it: `process_emissions()` is called with no pollutant filter. <!-- source: moves_anywhere/scripts/task_get_data.R:56 (.pollutant = NULL passed to process_emissions) --> `data.csv` holds every pollutant MOVES wrote. |
 | `default` | Whether the run file is a default run (`TRUE`) or a custom one (`FALSE`). | `true` or `false`. <!-- source: catr/R/rs_to_parameters.R:27-29; catr/R/translate_rs.R:130 --> | `custom_rs()` makes a custom run (`.default = FALSE`). <!-- source: catr/R/custom_rs.R:57 --> | Recorded only. Nothing in `moves_anywhere/scripts` reads it. <!-- source: search of moves_anywhere/scripts for a `default` key: none --> |
 | `mode` | Inventory or rates. | `"inv"`, or `"rate"` / `"rates"`. <!-- source: moves_anywhere/scripts/manifest_fields.py:115-117 --> | `"inv"` (`custom_rs()` makes an inventory run unless `.rate = TRUE`). <!-- source: catr/R/custom_rs.R:59,117-128 --> | The manifest falls back to the run file's mode. <!-- source: moves_anywhere/scripts/manifest_fields.py:118-124 --> The post-processing step reads the mode from `rs_custom.xml`, not from this key. <!-- source: moves_anywhere/scripts/task_postprocess.R:41-43 --> |
@@ -44,6 +45,12 @@ Keys not in this table are not read by the image. <!-- source: search of moves_a
 ### Finding a county's FIPS code
 
 `geoid` is the county's 5-digit FIPS code: two digits for the state, then three for the county (Tompkins County, NY is `36109`). Look it up in the Census Bureau's [ANSI and FIPS codes](https://www.census.gov/library/reference/code-lists/ansi.html), under "County and County Equivalents". <!-- checked 2026-12-08 -->
+
+### Which years
+
+Use 1990 or a year from 1999 to 2060. Those are the years the maintainers' check of the county tables draws from, and the run manifest's schema allows 1990 to 2060. <!-- source: moves_anywhere/scripts/validate_adapt_from_nei.R:28; docs/RUN_MANIFEST.md (runspec.year); moves_anywhere/scripts/adapt_vmt.R:157 (VMT filled for 1990 to 2060) -->
+
+The image does not check a county run's year before MOVES starts, so give one of these years. <!-- source: search of launch.sh, task_check_inputs.sh and task_adapt.R for a year check: none (only project runs check, project_parameters.R:117) --> Every year's result is an estimate, past or future.
 
 ## The `by` codes
 
@@ -91,6 +98,38 @@ The `pollutant` key, `custom_rs(.pollutants = ...)` and the `pollutant` column o
 PM2.5 from vehicles comes in three IDs: exhaust 110, brake wear 116 and tire wear 117. Ask for all three when a user says "PM2.5" without saying exhaust only. PM10 is the same with 100, 106 and 107.
 
 `custom_rs()` adds the pollutants MOVES needs to compute the ones you ask for: 98 brings 90, 91, 6, 5 and 1; 110 brings 118, 112, 119 and 115. <!-- source: catr/R/get_polprocesses.R:148-153,219-226 --> `data.csv` keeps every pollutant MOVES wrote, so filter on the `pollutant` column. <!-- source: moves_anywhere/scripts/task_get_data.R:56 -->
+
+### Asking for fewer pollutants
+
+Give the list to `custom_rs()` as `.pollutants`, and the same list to `parameters.json` as `pollutant`. The image's helper `task_runspec.R` makes a county run file this way: <!-- source: moves_anywhere/scripts/task_runspec.R:79-83 -->
+
+```r
+catr::custom_rs(.geoid = "36109", .year = 2025, .pollutants = c(98, 3, 2, 31, 33, 110, 100, 106, 107, 116, 117), .path = "inputs/rs_custom.xml")
+```
+
+For NOx and PM2.5 only, use `.pollutants = c(3, 110, 116, 117)` and `"pollutant": [3, 110, 116, 117]`.
+
+## Vehicle, fuel and road type IDs
+
+The `sourcetype`, `fueltype` and `roadtype` columns of `data.csv`, and the `sourceTypeID`, `fuelTypeID` and `roadTypeID` columns of the input tables, use these MOVES codes. The names are MOVES's own, as written in the shipped run files. <!-- source: sourcetypename, fueltypedesc and roadtypename attributes in catr/data_raw/rs_inventory.xml:32-90 and moves_anywhere/inputs_ny/rs_custom.xml -->
+
+| `sourceTypeID` | Vehicle (source) type | | `sourceTypeID` | Vehicle (source) type |
+|----|----|----|----|----|
+| 11 | Motorcycle | | 51 | Refuse Truck |
+| 21 | Passenger Car | | 52 | Single Unit Short-haul Truck |
+| 31 | Passenger Truck | | 53 | Single Unit Long-haul Truck |
+| 32 | Light Commercial Truck | | 54 | Motor Home |
+| 41 | Other Buses | | 61 | Combination Short-haul Truck |
+| 42 | Transit Bus | | 62 | Combination Long-haul Truck |
+| 43 | School Bus | | | |
+
+| `fuelTypeID` | Fuel | | `roadTypeID` | Road type |
+|----|----|----|----|----|
+| 1 | Gasoline | | 1 | Off-Network (parking lots, truck stops; starts and idling) |
+| 2 | Diesel Fuel | | 2 | Rural Restricted Access (rural freeway) |
+| 3 | Compressed Natural Gas (CNG) | | 3 | Rural Unrestricted Access (other rural roads) |
+| 5 | Ethanol (E-85) | | 4 | Urban Restricted Access (urban freeway) |
+| 9 | Electricity | | 5 | Urban Unrestricted Access (other urban roads, such as arterials) |
 
 ## What comes back
 
@@ -162,6 +201,10 @@ A rate run does not write `data.csv`. It writes these tables to the same folder:
 Rate runs complete and write every table. Their numbers have not yet been compared with a reference. <!-- measured 2026-11; record kept by the maintainers -->
 
 **Time.** The run file from this call averages over the whole year: `custom_rs()` keeps its default `.timeaggregation = "year"` for rate runs too. So `monthID`, `dayID` and `hourID` are 0 in every table, and `movesrun.csv` says `timeUnits` year. <!-- source: catr/R/custom_rs.R:67,170-179; measured 2026-11-22 on a rate run made with the same settings; record kept by the maintainers -->
+
+**Which rate runs.** One kind is described here: one county, one year, every vehicle, fuel and road type, averaged over the year. The rate template selects all 12 months, both day types and all 24 hours. <!-- source: catr/data_raw/rs_rate.xml:11-30,86-90 -->
+
+`custom_rs()` also takes `.timeaggregation` `"month"`, `"day"` or `"hour"`, but no rate run made that way is described here. <!-- source: catr/R/custom_rs.R:36 --> Project runs refuse rate mode, so there are no rates by link.
 
 **Units.** Mass is U.S. (short) tons and distance is miles, so the rates are U.S. tons per mile, per start, per hour of activity, and per vehicle per year. To get grams, multiply by 907,185. <!-- source: catr/data_raw/rs_rate.xml:229-231; measured 2026-11-22; record kept by the maintainers -->
 
