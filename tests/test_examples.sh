@@ -239,7 +239,7 @@ def real(folder):
         shutil.copytree(os.path.join(folder, "inputs"), run_dir)
         print("running %s with %s (this takes minutes)" % (os.path.basename(folder), image))
         env = dict(os.environ, MSYS_NO_PATHCONV="1")
-        r = subprocess.run(["bash", os.path.join(ROOT, "moves_anywhere", "run.sh"), run_dir, "--image", image], env=env)
+        r = subprocess.run([shutil.which("bash") or "bash", "moves_anywhere/run.sh", run_dir.replace(os.sep, "/"), "--image", image], env=env, cwd=ROOT)
         if r.returncode != 0:
             err("run.sh exited %d" % r.returncode)
             return
