@@ -1,0 +1,18 @@
+Project-scale run: one hour, results by link (grams, miles)
+link,roadtype,description,miles,co2_g,nox_g,co2_g_per_mile,nox_g_per_mile,starts
+1,5,arterial 25 mph flat,400,186659.7,167.3,466.6,0.418,0
+2,5,arterial 25 mph 4pct upgrade,400,269936.6,273.9,674.8,0.685,0
+3,5,arterial queue 8 mph,80,68446.1,57,855.6,0.713,0
+4,4,freeway 55 mph,3000.005,1172155.5,1094.4,390.7,0.365,0
+5,5,arterial default speed,400,184628.9,165.5,461.6,0.414,0
+6,5,arterial stop-and-go drive schedule,400,201165.6,180.7,502.9,0.452,0
+7,1,parking lot and truck stop (off-network),0,79646.2,528.2,,,76.3
+
+Inputs filled in by default or supplied by you:
+vehicle ages | derived | travel-weighted: national default registration ages x MOVES relative mileage by age, so link traffic matches county-scale runs
+link 5 linkAvgSpeed | default | 25.59 mph from avgspeeddistribution
+vehicle mix, links 1, 2, 3, 4, 5, 6 | default | sourcetypeyearvmt x month, day, hour and road type shares
+off-network startFraction | default | startsperdaypervehicle x startshourfraction
+off-network extendedIdleFraction | default | 0
+off-network parkedVehicleFraction | default | 1
+start soak times (opmodedistribution) | default | startsopmodedistribution weighted by vehicle age

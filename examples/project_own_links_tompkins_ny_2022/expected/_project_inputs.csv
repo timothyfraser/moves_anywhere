@@ -1,0 +1,8 @@
+item,source,detail
+vehicle ages,derived,"travel-weighted: national default registration ages x MOVES relative mileage by age, so link traffic matches county-scale runs"
+link 5 linkAvgSpeed,default,25.59 mph from avgspeeddistribution
+"vehicle mix, links 1, 2, 3, 4, 5, 6",default,"sourcetypeyearvmt x month, day, hour and road type shares"
+off-network startFraction,default,startsperdaypervehicle x startshourfraction
+off-network extendedIdleFraction,default,0
+off-network parkedVehicleFraction,default,1
+start soak times (opmodedistribution),default,startsopmodedistribution weighted by vehicle age

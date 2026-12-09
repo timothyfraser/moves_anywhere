@@ -1,0 +1,29 @@
+item,source,detail
+vehicle ages,derived,"travel-weighted: national default registration ages x MOVES relative mileage by age, so link traffic matches county-scale runs"
+link 1 linkAvgSpeed,default,48.52 mph from avgspeeddistribution
+link 2 linkAvgSpeed,default,48.52 mph from avgspeeddistribution
+link 3 linkAvgSpeed,default,25.61 mph from avgspeeddistribution
+link 4 linkAvgSpeed,default,25.61 mph from avgspeeddistribution
+link 6 linkAvgSpeed,default,25.61 mph from avgspeeddistribution
+link 7 linkAvgSpeed,default,25.58 mph from avgspeeddistribution
+link 8 linkAvgSpeed,default,25.59 mph from avgspeeddistribution
+link 9 linkAvgSpeed,default,25.59 mph from avgspeeddistribution
+link 10 linkAvgSpeed,default,47.83 mph from avgspeeddistribution
+link 11 linkAvgSpeed,default,47.83 mph from avgspeeddistribution
+link 12 linkAvgSpeed,default,25.59 mph from avgspeeddistribution
+link 13 linkAvgSpeed,default,25.59 mph from avgspeeddistribution
+link 14 linkAvgSpeed,default,25.51 mph from avgspeeddistribution
+link 15 linkAvgSpeed,default,25.6 mph from avgspeeddistribution
+link 16 linkAvgSpeed,default,25.58 mph from avgspeeddistribution
+link 17 linkAvgSpeed,default,25.58 mph from avgspeeddistribution
+link 18 linkAvgSpeed,default,25.6 mph from avgspeeddistribution
+link 19 linkAvgSpeed,default,25.61 mph from avgspeeddistribution
+link 20 linkAvgSpeed,default,25.59 mph from avgspeeddistribution
+link 21 linkAvgSpeed,default,25.6 mph from avgspeeddistribution
+link 22 linkAvgSpeed,default,25.61 mph from avgspeeddistribution
+link 23 linkAvgSpeed,default,25.61 mph from avgspeeddistribution
+link 24 linkAvgSpeed,default,48.5 mph from avgspeeddistribution
+link 25 linkAvgSpeed,default,48.55 mph from avgspeeddistribution
+link 26 linkAvgSpeed,default,48.5 mph from avgspeeddistribution
+link 27 linkAvgSpeed,default,48.48 mph from avgspeeddistribution
+"vehicle mix, links 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27",user,linksourcetypehour.csv

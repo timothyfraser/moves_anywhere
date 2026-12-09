@@ -1,0 +1,7 @@
+item,source,detail
+vehicle ages,user,used as given: at project scale MOVES reads this as the ages of the traffic on the link
+"vehicle mix, links 1, 2, 3, 4, 5",user,linksourcetypehour.csv
+off-network startFraction,default,startsperdaypervehicle x startshourfraction
+off-network extendedIdleFraction,default,0
+off-network parkedVehicleFraction,default,1
+start soak times (opmodedistribution),default,"startsopmodedistribution weighted by vehicle age, for 11 of 13 vehicle type x pollutant pairs"
