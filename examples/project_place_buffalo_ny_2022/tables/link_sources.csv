@@ -1,0 +1,274 @@
+linkID,field,value,source,detail,data_year
+1,aadt,37433,measured,"HPMS aadt, both directions",2022
+1,dir_share,0.64799,measured,"dir_factor 64.799, primary",2022
+1,linkAvgGrade,0,default,link under 200 m,
+1,linkDescription,100428021 27.67-27.71,derived,HPMS route and milepoints,2022
+1,linkLength,0.0399999999999991,measured,sum of 1 HPMS sections,2022
+1,linkVolume,1966.416,derived,"AADT 37433 x direction share 0.64799 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+1,peak_hour_check,2207.31507997,measured,design-hour volume from the federal K factor; not used,2022
+1,roadTypeID,4,derived,"f_system 2, access_control 1, urban 11350",2022
+1,vehicle mix,6.2,derived,single-unit 3.7% and combination 2.6% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+1,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+2,aadt,37433,measured,"HPMS aadt, both directions",2022
+2,dir_share,0.35201,measured,"dir_factor 64.799, opposite",2022
+2,linkAvgGrade,0,default,link under 200 m,
+2,linkDescription,100428021 27.67-27.71 opp,derived,HPMS route and milepoints,2022
+2,linkLength,0.0399999999999991,measured,sum of 1 HPMS sections,2022
+2,linkVolume,1068.223,derived,"AADT 37433 x direction share 0.35201 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+2,peak_hour_check,1199.08792003,measured,design-hour volume from the federal K factor; not used,2022
+2,roadTypeID,4,derived,"f_system 2, access_control 1, urban 11350",2022
+2,vehicle mix,6.2,derived,single-unit 3.7% and combination 2.6% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+2,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+3,aadt,11484,measured,"HPMS aadt, both directions",2022
+3,dir_share,0.85503,measured,"dir_factor 85.503, primary",2022
+3,linkAvgGrade,0.747767674316339,derived,,
+3,linkDescription,100428021 27.71-27.97,derived,HPMS route and milepoints,2022
+3,linkLength,0.259999999999998,measured,sum of 3 HPMS sections,2022
+3,linkVolume,796.818,derived,"AADT 11484 x direction share 0.85503 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+3,peak_hour_check,1109.56559076,measured,design-hour volume from the federal K factor; not used,2022
+3,roadTypeID,5,derived,"access control coded full on functional class 3; treated as unrestricted, urban 11350",2022
+3,vehicle mix,2.8,derived,single-unit 2.3% and combination 0.5% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+3,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+4,aadt,11484,measured,"HPMS aadt, both directions",2022
+4,dir_share,0.14497,measured,"dir_factor 85.503, opposite",2022
+4,linkAvgGrade,-0.677298023771948,derived,,
+4,linkDescription,100428021 27.71-27.97 opp,derived,HPMS route and milepoints,2022
+4,linkLength,0.259999999999998,measured,sum of 3 HPMS sections,2022
+4,linkVolume,135.1,derived,"AADT 11484 x direction share 0.14497 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+4,peak_hour_check,188.12640924,measured,design-hour volume from the federal K factor; not used,2022
+4,roadTypeID,5,derived,"access control coded full on functional class 3; treated as unrestricted, urban 11350",2022
+4,vehicle mix,2.8,derived,single-unit 2.3% and combination 0.5% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+4,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+5,aadt,8996,measured,"HPMS aadt, both directions",2022
+5,dir_share,1,measured,one-way road (facility_type 1),2022
+5,linkAvgGrade,-0.479207162536851,derived,,
+5,linkAvgSpeed,20,measured,posted limit used as a ceiling (county default 25.6 mph),2022
+5,linkDescription,100722011 0-0.2,derived,HPMS route and milepoints,2022
+5,linkLength,0.2,measured,sum of 4 HPMS sections,2022
+5,linkVolume,729.799,derived,"AADT 8996 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+5,peak_hour_check,681.98676,measured,design-hour volume from the federal K factor; not used,2022
+5,roadTypeID,5,derived,"f_system 3, urban 11350",2022
+5,vehicle mix,9.6,derived,single-unit 6.4% and combination 3.2% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+5,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+6,aadt,32767,measured,"HPMS aadt, both directions",2022
+6,dir_share,1,measured,one-way road (facility_type 1),2022
+6,linkAvgGrade,0,default,link under 200 m,
+6,linkDescription,100729011 0.4-0.44,derived,HPMS route and milepoints,2022
+6,linkLength,0.04,measured,sum of 1 HPMS sections,2022
+6,linkVolume,2659.163,derived,"AADT 32767 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+6,peak_hour_check,4244.63718,measured,design-hour volume from the federal K factor; not used,2022
+6,roadTypeID,5,derived,"f_system 3, urban 11350",2022
+6,vehicle mix,1.5,derived,single-unit 1.2% and combination 0.3% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+6,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+7,aadt,993,measured,"HPMS aadt, both directions",2022
+7,dir_share,1,measured,one-way road (facility_type 1),2022
+7,linkAvgGrade,-1.97964951202832,derived,,
+7,linkDescription,163483011 0-0.14,derived,HPMS route and milepoints,2022
+7,linkLength,0.14,measured,sum of 2 HPMS sections,2022
+7,linkVolume,80.574,derived,"AADT 993 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+7,peak_hour_check,110.1237,measured,design-hour volume from the federal K factor; not used,2022
+7,roadTypeID,5,derived,"f_system 5, urban 11350",2022
+7,vehicle mix,4.8,derived,single-unit 4.7% and combination 0.1% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+7,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+8,aadt,2896,measured,"HPMS aadt, both directions",2022
+8,dir_share,0.7561,measured,"dir_factor 75.61, primary",2022
+8,linkAvgGrade,0,default,link under 200 m,
+8,linkDescription,163483011 0.14-0.159,derived,HPMS route and milepoints,2022
+8,linkLength,0.019,measured,sum of 1 HPMS sections,2022
+8,linkVolume,177.68,derived,"AADT 2896 x direction share 0.7561 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+8,peak_hour_check,185.114329824,measured,design-hour volume from the federal K factor; not used,2022
+8,roadTypeID,5,derived,"f_system 5, urban 11350",2022
+8,vehicle mix,4,derived,single-unit 4.0% and combination 0.1% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+8,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+9,aadt,2896,measured,"HPMS aadt, both directions",2022
+9,dir_share,0.2439,measured,"dir_factor 75.61, opposite",2022
+9,linkAvgGrade,0,default,link under 200 m,
+9,linkDescription,163483011 0.14-0.159 opp,derived,HPMS route and milepoints,2022
+9,linkLength,0.019,measured,sum of 1 HPMS sections,2022
+9,linkVolume,57.315,derived,"AADT 2896 x direction share 0.2439 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+9,peak_hour_check,59.713510176,measured,design-hour volume from the federal K factor; not used,2022
+9,roadTypeID,5,derived,"f_system 5, urban 11350",2022
+9,vehicle mix,4,derived,single-unit 4.0% and combination 0.1% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+9,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+10,aadt,2896,measured,"HPMS aadt, both directions",2022
+10,dir_share,0.7561,measured,"dir_factor 75.61, primary",2022
+10,direction,primary,default,"facility_type NA not 1, 2, 4 or 5; treated as two-way",2022
+10,linkAvgGrade,0,default,link under 200 m,
+10,linkDescription,163483011 0.159-0.16,derived,HPMS route and milepoints,2022
+10,linkLength,0.001,measured,sum of 1 HPMS sections,2022
+10,linkVolume,139.949,derived,"AADT 2896 x direction share 0.7561 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+10,peak_hour_check,185.114329824,measured,design-hour volume from the federal K factor; not used,2022
+10,roadTypeID,3,derived,"f_system NA, rural",2022
+10,vehicle mix,4,derived,single-unit 4.0% and combination 0.1% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+10,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+11,aadt,2896,measured,"HPMS aadt, both directions",2022
+11,dir_share,0.2439,measured,"dir_factor 75.61, opposite",2022
+11,direction,opposite,default,"facility_type NA not 1, 2, 4 or 5; treated as two-way",2022
+11,linkAvgGrade,0,default,link under 200 m,
+11,linkDescription,163483011 0.159-0.16 opp,derived,HPMS route and milepoints,2022
+11,linkLength,0.001,measured,sum of 1 HPMS sections,2022
+11,linkVolume,45.144,derived,"AADT 2896 x direction share 0.2439 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+11,peak_hour_check,59.713510176,measured,design-hour volume from the federal K factor; not used,2022
+11,roadTypeID,3,derived,"f_system NA, rural",2022
+11,vehicle mix,4,derived,single-unit 4.0% and combination 0.1% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+11,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+12,aadt,4350,measured,"HPMS aadt, both directions",2022
+12,dir_share,0.51948,measured,"dir_factor 51.948, primary",2022
+12,linkAvgGrade,-2.15549509971143,derived,,
+12,linkDescription,163484011 0-0.15,derived,HPMS route and milepoints,2022
+12,linkLength,0.15,measured,sum of 3 HPMS sections,2022
+12,linkVolume,183.366,derived,"AADT 4350 x direction share 0.51948 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+12,peak_hour_check,191.10604266,measured,design-hour volume from the federal K factor; not used,2022
+12,roadTypeID,5,derived,"f_system 5, urban 11350",2022
+12,vehicle mix,4.1,derived,single-unit 4.0% and combination 0.1% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+12,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+13,aadt,4350,measured,"HPMS aadt, both directions",2022
+13,dir_share,0.48052,measured,"dir_factor 51.948, opposite",2022
+13,linkAvgGrade,2.3219642873121,derived,,
+13,linkDescription,163484011 0-0.15 opp,derived,HPMS route and milepoints,2022
+13,linkLength,0.15,measured,sum of 3 HPMS sections,2022
+13,linkVolume,169.614,derived,"AADT 4350 x direction share 0.48052 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+13,peak_hour_check,176.77345734,measured,design-hour volume from the federal K factor; not used,2022
+13,roadTypeID,5,derived,"f_system 5, urban 11350",2022
+13,vehicle mix,4.1,derived,single-unit 4.0% and combination 0.1% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+13,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+14,aadt,1168,measured,"HPMS aadt, both directions",2022
+14,dir_share,1,measured,one-way road (facility_type 1),2022
+14,linkAvgGrade,0,default,link under 200 m,
+14,linkDescription,163534011 0-0.1,derived,HPMS route and milepoints,2022
+14,linkLength,0.1,measured,sum of 2 HPMS sections,2022
+14,linkVolume,94.741,derived,"AADT 1168 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+14,peak_hour_check,121.10992,measured,design-hour volume from the federal K factor; not used,2022
+14,roadTypeID,5,derived,"f_system 5, urban 11350",2022
+14,vehicle mix,12.8,derived,single-unit 12.7% and combination 0.2% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+14,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+15,aadt,2203,measured,"HPMS aadt, both directions",2022
+15,dir_share,1,measured,one-way road (facility_type 1),2022
+15,linkAvgGrade,0.174220209552192,derived,,
+15,linkDescription,163876011 0.09-0.26,derived,HPMS route and milepoints,2022
+15,linkLength,0.17,measured,sum of 1 HPMS sections,2022
+15,linkVolume,178.762,derived,"AADT 2203 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+15,peak_hour_check,267.79668,measured,design-hour volume from the federal K factor; not used,2022
+15,roadTypeID,5,derived,"f_system 7, urban 11350",2022
+15,vehicle mix,4,derived,single-unit 3.5% and combination 0.5% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+15,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+16,aadt,544,measured,"HPMS aadt, both directions",2022
+16,dir_share,0.61807,measured,"dir_factor 61.807, primary",2022
+16,linkAvgGrade,-0.906314031494665,derived,,
+16,linkDescription,164125011 0-0.19,derived,HPMS route and milepoints,2022
+16,linkLength,0.19,measured,sum of 1 HPMS sections,2022
+16,linkVolume,27.283,derived,"AADT 544 x direction share 0.61807 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+16,peak_hour_check,28.07521168,measured,design-hour volume from the federal K factor; not used,2022
+16,roadTypeID,5,derived,"f_system 7, urban 11350",2022
+16,vehicle mix,4,derived,single-unit 4.0% and combination 0.0% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+16,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+17,aadt,544,measured,"HPMS aadt, both directions",2022
+17,dir_share,0.38193,measured,"dir_factor 61.807, opposite",2022
+17,linkAvgGrade,0.983806448934712,derived,,
+17,linkDescription,164125011 0-0.19 opp,derived,HPMS route and milepoints,2022
+17,linkLength,0.19,measured,sum of 1 HPMS sections,2022
+17,linkVolume,16.859,derived,"AADT 544 x direction share 0.38193 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+17,peak_hour_check,17.34878832,measured,design-hour volume from the federal K factor; not used,2022
+17,roadTypeID,5,derived,"f_system 7, urban 11350",2022
+17,vehicle mix,4,derived,single-unit 4.0% and combination 0.0% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+17,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+18,aadt,1020,measured,"HPMS aadt, both directions",2022
+18,dir_share,1,measured,one-way road (facility_type 1),2022
+18,linkAvgGrade,0,default,link under 200 m,
+18,linkDescription,164464011 0.07-0.176,derived,HPMS route and milepoints,2022
+18,linkLength,0.106,measured,sum of 1 HPMS sections,2022
+18,linkVolume,82.772,derived,"AADT 1020 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+18,peak_hour_check,106.641,measured,design-hour volume from the federal K factor; not used,2022
+18,roadTypeID,5,derived,"f_system 7, urban 11350",2022
+18,vehicle mix,2.8,derived,single-unit 2.7% and combination 0.1% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+18,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+19,aadt,1758,measured,"HPMS aadt, both directions",2022
+19,dir_share,1,measured,one-way road (facility_type 1),2022
+19,linkAvgGrade,0,default,link under 200 m,
+19,linkDescription,164528011 0-0.11,derived,HPMS route and milepoints,2022
+19,linkLength,0.11,measured,sum of 2 HPMS sections,2022
+19,linkVolume,142.674,derived,"AADT 1758 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+19,peak_hour_check,136.71966,measured,design-hour volume from the federal K factor; not used,2022
+19,roadTypeID,5,derived,"f_system 5, urban 11350",2022
+19,vehicle mix,0.7,derived,single-unit 0.7% and combination 0.0% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+19,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+20,aadt,621,measured,"HPMS aadt, both directions",2022
+20,dir_share,1,measured,one-way road (facility_type 1),2022
+20,linkAvgGrade,0,default,link under 200 m,
+20,linkDescription,164528011 0.11-0.17,derived,HPMS route and milepoints,2022
+20,linkLength,0.06,measured,sum of 1 HPMS sections,2022
+20,linkVolume,50.393,derived,"AADT 621 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+20,peak_hour_check,46.575,measured,design-hour volume from the federal K factor; not used,2022
+20,roadTypeID,5,derived,"f_system 5, urban 11350",2022
+20,vehicle mix,3.1,derived,single-unit 3.1% and combination 0.0% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+20,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+21,aadt,1375,measured,"HPMS aadt, both directions",2022
+21,dir_share,1,measured,one-way road (facility_type 1),2022
+21,linkAvgGrade,0,default,link under 200 m,
+21,linkDescription,164530011 0.11-0.116,derived,HPMS route and milepoints,2022
+21,linkLength,0.00600000000000001,measured,sum of 1 HPMS sections,2022
+21,linkVolume,111.581,derived,"AADT 1375 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+21,peak_hour_check,126.9125,measured,design-hour volume from the federal K factor; not used,2022
+21,roadTypeID,5,derived,"f_system 4, urban 11350",2022
+21,vehicle mix,2.6,derived,single-unit 2.6% and combination 0.0% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+21,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+22,aadt,2862,measured,"HPMS aadt, both directions",2022
+22,dir_share,0.8757,measured,"dir_factor 87.57, primary",2022
+22,linkAvgGrade,-0.768652481379247,derived,,
+22,linkDescription,270888011 0-0.278,derived,HPMS route and milepoints,2022
+22,linkLength,0.278,measured,sum of 1 HPMS sections,2022
+22,linkVolume,203.39,derived,"AADT 2862 x direction share 0.8757 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+22,peak_hour_check,248.269461804,measured,design-hour volume from the federal K factor; not used,2022
+22,roadTypeID,5,derived,"f_system 7, urban 11350",2022
+22,vehicle mix,1.7,derived,single-unit 1.7% and combination 0.1% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+22,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+23,aadt,2862,measured,"HPMS aadt, both directions",2022
+23,dir_share,0.1243,measured,"dir_factor 87.57, opposite",2022
+23,linkAvgGrade,0,default,request failed twice,
+23,linkDescription,270888011 0-0.278 opp,derived,HPMS route and milepoints,2022
+23,linkLength,0.278,measured,sum of 1 HPMS sections,2022
+23,linkVolume,28.87,derived,"AADT 2862 x direction share 0.1243 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+23,peak_hour_check,35.240258196,measured,design-hour volume from the federal K factor; not used,2022
+23,roadTypeID,5,derived,"f_system 7, urban 11350",2022
+23,vehicle mix,1.7,derived,single-unit 1.7% and combination 0.1% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+23,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+24,aadt,4826,measured,"HPMS aadt, both directions",2022
+24,dir_share,1,measured,one-way road (facility_type 4),2022
+24,linkAvgGrade,0,default,link under 200 m,
+24,linkDescription,275317011 0-0.123,derived,HPMS route and milepoints,2022
+24,linkLength,0.123,measured,sum of 1 HPMS sections,2022
+24,linkVolume,391.265,derived,"AADT 4826 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+24,peak_hour_check,643.5471,measured,design-hour volume from the federal K factor; not used,2022
+24,roadTypeID,4,derived,"f_system 1, urban 11350",2022
+24,vehicle mix,4.2,derived,single-unit 3.2% and combination 1.0% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+24,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+25,aadt,14166,measured,"HPMS aadt, both directions",2022
+25,dir_share,1,measured,one-way road (facility_type 4),2022
+25,linkAvgGrade,0.760729279516644,derived,,
+25,linkDescription,276224011 0-0.234,derived,HPMS route and milepoints,2022
+25,linkLength,0.234,measured,sum of 1 HPMS sections,2022
+25,linkVolume,1148.302,derived,"AADT 14166 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+25,peak_hour_check,1352.71134,measured,design-hour volume from the federal K factor; not used,2022
+25,roadTypeID,4,derived,"f_system 2, access_control 1, urban 11350",2022
+25,vehicle mix,9.1,derived,single-unit 5.4% and combination 3.7% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+25,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+26,aadt,12447,measured,"HPMS aadt, both directions",2022
+26,dir_share,1,measured,one-way road (facility_type 4),2022
+26,linkAvgGrade,0,default,link under 200 m,
+26,linkDescription,276226011 0-0.07,derived,HPMS route and milepoints,2022
+26,linkLength,0.07,measured,sum of 1 HPMS sections,2022
+26,linkVolume,1009.142,derived,"AADT 12447 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+26,peak_hour_check,937.01016,measured,design-hour volume from the federal K factor; not used,2022
+26,roadTypeID,4,derived,"f_system 2, access_control 1, urban 11350",2022
+26,vehicle mix,3.9,derived,single-unit 2.8% and combination 1.2% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+26,year_factor,1,derived,count year 2022 is the run year; factor 1,2022
+27,aadt,634,measured,"HPMS aadt, both directions",2022
+27,dir_share,1,measured,one-way road (facility_type 4),2022
+27,linkAvgGrade,0,default,link under 200 m,
+27,linkDescription,276226011 0.07-0.178,derived,HPMS route and milepoints,2022
+27,linkLength,0.108,measured,sum of 3 HPMS sections,2022
+27,linkVolume,51.406,derived,"AADT 634 x direction share 1 x year factor 1 (2022 to 2022), spread by the county's month, day and hour shares, link's truck-count mix",2022
+27,peak_hour_check,75.1607,measured,design-hour volume from the federal K factor; not used,2022
+27,roadTypeID,4,derived,"f_system 2, access_control 1, urban 11350",2022
+27,vehicle mix,1.3,derived,single-unit 1.3% and combination 0.0% from federal truck counts; other types by the county default. Buses are kept in the remainder (HPMS single-unit counts include buses),2022
+27,year_factor,1,derived,count year 2022 is the run year; factor 1,2022

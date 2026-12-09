@@ -10,9 +10,9 @@ A county run estimates emissions for a whole county over a year. A project run (
 
 Terms used below:
 
-- A link's **road type** is the MOVES code for the kind of road: 4 is an urban freeway, 5 is an urban arterial.
+- A link's **road type** is the MOVES code for the kind of road: 4 is an urban freeway, 5 is an urban arterial. All five: [road type IDs](README_county_runs.md#vehicle-fuel-and-road-type-ids).
 - An **off-network link** is a parking lot or truck stop: road type 1 (`roadTypeID` 1). Engines start and trucks idle there.
-- A **source type** is MOVES's vehicle type, such as passenger car or combination truck.
+- A **source type** is MOVES's vehicle type, such as passenger car (21) or combination long-haul truck (62). All 13: [vehicle type IDs](README_county_runs.md#vehicle-fuel-and-road-type-ids).
 - An **operating mode** is how the engine is working: idling, cruising in a speed band, or braking.
 - **Soak time** is how long the engine was off before it started. A longer soak means a colder start and more emissions.
 
@@ -44,12 +44,12 @@ A refused key stops the run before MOVES starts. The run ends with exit code 1 (
 | Key | Needed | Allowed values | Default | If it is wrong |
 |----|----|----|----|----|
 | `level` | Required | `"project"` | none | Any other value, or none: a county run (see above). |
-| `geoid` | Required | A 5-digit county FIPS code, as a string (`"36109"`) or a number (a lost leading zero is put back: `1001` is `01001`). The state must be one of the 50 states, DC or Puerto Rico. | none | `geoid must be a 5-digit county FIPS code, e.g. "36109"`; outside those states, `geoid must be a county FIPS code in one of the 50 states, DC or PR` |
+| `geoid` | Required | A 5-digit county FIPS code ([find one](README_county_runs.md#finding-a-countys-fips-code)), as a string (`"36109"`) or a number (a lost leading zero is put back: `1001` is `01001`). The state must be one of the 50 states, DC or Puerto Rico. | none | `geoid must be a 5-digit county FIPS code, e.g. "36109"`; outside those states, `geoid must be a county FIPS code in one of the 50 states, DC or PR` |
 | `year` | Required | 1990 to 2060 | none | `year must be a year from 1990 to 2060` |
 | `month` | Required | 1 to 12 | none | `month must be a month from 1 to 12` |
 | `day` | Required | `"weekday"` or `"weekend"`, or MOVES's codes 5 (weekday) and 2 (weekend) | none | `day must be "weekday", "weekend", 5 or 2` |
 | `hour` | Required | 1 to 24, in MOVES's numbering: hour 8 is 7:00 to 7:59 | none | `hour must be an hour from 1 to 24 (8 is 7:00 to 7:59)` |
-| `pollutant` | Optional | A list of MOVES pollutant IDs, for example `[90, 3]` | The 21 of the shipped county example (`moves_anywhere/inputs_ny/parameters.json`): 90, 98, 2, 118, 112, 119, 5, 33, 32, 6, 3, 100, 110, 106, 107, 116, 117, 115, 31, 91, 1. (`catr::custom_rs()` selects only 12 by default.) <!-- source: moves_anywhere/scripts/project_parameters.R:7 (PROJECT_POLLUTANTS); moves_anywhere/inputs_ny/parameters.json; catr/R/custom_rs.R:60 --> | `pollutant must be a list of MOVES pollutant IDs (positive whole numbers)` |
+| `pollutant` | Optional | A list of MOVES pollutant IDs, for example `[90, 3]` ([names](README_county_runs.md#pollutant-ids)) | The 21 of the shipped county example (`moves_anywhere/inputs_ny/parameters.json`): 90, 98, 2, 118, 112, 119, 5, 33, 32, 6, 3, 100, 110, 106, 107, 116, 117, 115, 31, 91, 1. (`catr::custom_rs()` selects only 12 by default.) <!-- source: moves_anywhere/scripts/project_parameters.R:7 (PROJECT_POLLUTANTS); moves_anywhere/inputs_ny/parameters.json; catr/R/custom_rs.R:60 --> | `pollutant must be a list of MOVES pollutant IDs (positive whole numbers)` |
 | `roadtypes` | Optional | A list of road types from 1 to 5, for example `[1, 4, 5]` | The road types in `link.csv` | `roadtypes must be a list of road types from 1 to 5`. With no `roadtypes`, no `link.csv` and no `place`, the run stops with `task_runspec.R failed: could not make rs_custom.xml from parameters.json`. |
 | `place` | Optional | A box `"west,south,east,north"` in degrees, or a 5-digit county FIPS code as a string | none: you give `link.csv` | `place must be a box "west,south,east,north" (degrees, west < east, south < north) or a 5-digit county FIPS code`. Used only when the folder has no `link.csv`. If the link builder refuses, the run stops with `links: ` and the builder's reason. |
 | `max_links` | Optional | A whole number of 1 or more | 40 | `max_links must be a positive whole number` |

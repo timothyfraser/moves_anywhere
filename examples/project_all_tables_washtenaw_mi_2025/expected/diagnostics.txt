@@ -1,0 +1,18 @@
+Project-scale run: one hour, results by link (grams, miles)
+link,roadtype,description,miles,co2_g,nox_g,co2_g_per_mile,nox_g_per_mile,starts
+1,5,Arterial - West link,500,0,0,0,0,0
+2,5,Arterial - East link,400,0,0,0,0,0
+3,5,Terminal Drive SB,100,0,0,0,0,0
+4,5,Terminal Drive NB,50,0,0,0,0,0
+5,5,Running link for ONI,0,0,0,,,0
+6,1,Off-network link,0,0,0,,,200
+
+Note: link 5 has speed 0. MOVES counts every vehicle in its volume as idling for the whole hour. Scale its grams by the real delay.
+
+Inputs filled in by default or supplied by you:
+vehicle ages | user | used as given: at project scale MOVES reads this as the ages of the traffic on the link
+vehicle mix, links 1, 2, 3, 4, 5 | user | linksourcetypehour.csv
+off-network startFraction | default | startsperdaypervehicle x startshourfraction
+off-network extendedIdleFraction | default | 0
+off-network parkedVehicleFraction | default | 1
+start soak times (opmodedistribution) | default | startsopmodedistribution weighted by vehicle age, for 11 of 13 vehicle type x pollutant pairs

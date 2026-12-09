@@ -1,0 +1,84 @@
+{
+  "finished_at": "2026-11-21T16:26:52Z",
+  "host": {
+    "cpus": 2,
+    "mem_bytes": 8208576512
+  },
+  "image": {
+    "digest": "sha256:3509df74aafd5164cfe3ac2afdf2f3f0c07c34c320f35ad9dc3ccbfe120d20c9",
+    "name": "tmf77/moves-anywhere:v3.2.0"
+  },
+  "inputs": [
+    {
+      "bytes": 3400,
+      "name": "driveschedulesecondlink.csv",
+      "sha256": "01b60179a1e8456dd4d0f956b3c56e6b4a8ee96a38193601695bdbf3df01747b"
+    },
+    {
+      "bytes": 382,
+      "name": "link.csv",
+      "sha256": "32d9332d2731404cabb3e3363f0aeba6ee3779b00c3001f39583e71201d4adcd"
+    },
+    {
+      "bytes": 91,
+      "name": "offnetworklink.csv",
+      "sha256": "7425861a343190c9ed8f4cbde1d728e6c069972a211c3012f339724c91576237"
+    },
+    {
+      "bytes": 107,
+      "name": "parameters.json",
+      "sha256": "eefc80a915ef00817d4fb16ce2dafa0c9877cfbccc4e3e523b47767c73b3463b"
+    },
+    {
+      "bytes": 25052,
+      "name": "rs_custom.xml",
+      "sha256": "80ab36ff25843074f0e29b8327e3566c0c43691bb460fab11c46043672716b6c"
+    }
+  ],
+  "manifest_version": 1,
+  "mode": "inv",
+  "moves": {
+    "commit": "2c4cd1ab31b53bc9731492544fcbd0a6e47b970a",
+    "default_db": "movesdb20241112"
+  },
+  "outputs": [
+    {
+      "bytes": 129446,
+      "name": "linkdata.csv.gz",
+      "sha256": "891be3882a63211f447557e908805bd652c634c3f6a67b83b67a03d48fdb6898"
+    },
+    {
+      "bytes": 14616,
+      "name": "moveslog.txt.gz",
+      "sha256": "e31bc2db26f72d6b19122630dd6efea5b9b6d0eedf3c67c5c204ac950ffe7e29"
+    },
+    {
+      "bytes": 256056,
+      "name": "replication.tar.xz",
+      "sha256": "6af99d8b280c258734ae15b45a0e236249c600bd6dd0b190741d4898383b9402"
+    }
+  ],
+  "run_id": null,
+  "runspec": {
+    "debug": false,
+    "geoaggregation": "",
+    "geoid": "36109",
+    "mode": "",
+    "pollutants": [],
+    "timeaggregation": "",
+    "year": 2022
+  },
+  "started_at": "2026-11-21T16:15:10Z",
+  "status": "ok",
+  "stop_reason": "MOVES finished",
+  "timings": {
+    "adapt": 18,
+    "check_inputs": 0,
+    "db_create": 5,
+    "fetch": 2,
+    "importer": 12,
+    "moves": 657,
+    "pack": 2,
+    "postprocess": 3
+  }
+}

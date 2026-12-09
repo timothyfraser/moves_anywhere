@@ -1,0 +1,90 @@
+{
+  "finished_at": "2026-12-08T09:19:11Z",
+  "host": {
+    "cpus": 2,
+    "mem_bytes": 8208576512
+  },
+  "image": {
+    "digest": "sha256:3509df74aafd5164cfe3ac2afdf2f3f0c07c34c320f35ad9dc3ccbfe120d20c9",
+    "name": "tmf77/moves-anywhere:v3.2.0"
+  },
+  "inputs": [
+    {
+      "bytes": 364,
+      "name": "parameters.json",
+      "sha256": "ebdd101ac3f47a91d9985e89251987eb42881d2accfda4f0c885763d0816c0ed"
+    },
+    {
+      "bytes": 21594,
+      "name": "rs_custom.xml",
+      "sha256": "666d5b66364a7b8358540c19ec496841571242b1fccb4f087261e4ef54251620"
+    }
+  ],
+  "manifest_version": 1,
+  "mode": "inv",
+  "moves": {
+    "commit": "2c4cd1ab31b53bc9731492544fcbd0a6e47b970a",
+    "default_db": "movesdb20241112"
+  },
+  "outputs": [
+    {
+      "bytes": 505308,
+      "name": "data.csv.gz",
+      "sha256": "8dc93e0fa441e8255a33a1da4715f89b5cc943798b90ea5f43ab305b0f3935f0"
+    },
+    {
+      "bytes": 12069,
+      "name": "moveslog.txt.gz",
+      "sha256": "d3da5b2c2f7d9f5cef8c2b6ccada902fd9fd91467e46b66d165c19bb1fd45521"
+    },
+    {
+      "bytes": 373864,
+      "name": "replication.tar.xz",
+      "sha256": "ac9ad84b3fd2505d81ad1b5ec1e4f87a6019562241a3e5573691f21bef7b76f1"
+    }
+  ],
+  "run_id": null,
+  "runspec": {
+    "debug": false,
+    "geoaggregation": "county",
+    "geoid": "36047",
+    "mode": "inv",
+    "pollutants": [
+      2,
+      3,
+      31,
+      91,
+      33,
+      98,
+      90,
+      6,
+      5,
+      1,
+      100,
+      110,
+      118,
+      112,
+      119,
+      115,
+      106,
+      116,
+      107,
+      117
+    ],
+    "timeaggregation": "year",
+    "year": 2026
+  },
+  "started_at": "2026-12-08T09:14:48Z",
+  "status": "ok",
+  "stop_reason": "MOVES finished",
+  "timings": {
+    "adapt": 15,
+    "check_inputs": 0,
+    "db_create": 5,
+    "fetch": 2,
+    "importer": 15,
+    "moves": 218,
+    "pack": 2,
+    "postprocess": 6
+  }
+}

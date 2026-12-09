@@ -56,6 +56,10 @@ If you keep a run file instead, it must name the same county, year, month, day t
 
 To check the links before MOVES runs, use `links.sh`. The keys are listed in [Project-scale runs](README_project_scale.md).
 
+### Drawing the box
+
+This repository has no map for drawing a box. CAT's project order has one: find the place on the map, drag the box, and preview the links before you order ([the CAT guide](https://cat-apps.com/#/docs/project-runs)). A local run takes the box only as text, `"west,south,east,north"` in decimal degrees, in `place` or `--place`.
+
 Docker must be installed and running. When the command ends it returns an exit code: 0 means links were written, 2 a usage error or a missing input, and 3 that Docker is missing or not running. If the builder refuses (for example, too many links), it prints one line starting `links:` and writes the same line to `link_summary.txt`.
 
 ## What it writes
@@ -112,7 +116,7 @@ Every value on every link has a label in `link_sources.csv`.
 
 ## Road type
 
-MOVES has five road types: off-network (1), rural restricted (2), rural unrestricted (3), urban restricted (4) and urban unrestricted (5). The command assigns only the four on-road types, 2 to 5, because HPMS sections are roads; off-network links (road type 1, such as a parking lot) are not built from HPMS.
+MOVES has five [road types](README_county_runs.md#vehicle-fuel-and-road-type-ids), 1 to 5. The command assigns only the four on-road types, 2 to 5, because HPMS sections are roads; off-network links (road type 1, such as a parking lot) are not built from HPMS.
 
 "Restricted" means access is controlled, as on a freeway. The command decides from the HPMS functional class and, for class 2, the access-control code.
 

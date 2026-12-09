@@ -1,0 +1,120 @@
+{
+  "finished_at": "2026-11-21T04:11:16Z",
+  "host": {
+    "cpus": 2,
+    "mem_bytes": 8208568320
+  },
+  "image": {
+    "digest": "sha256:3509df74aafd5164cfe3ac2afdf2f3f0c07c34c320f35ad9dc3ccbfe120d20c9",
+    "name": "tmf77/moves-anywhere:v3.2.0"
+  },
+  "inputs": [
+    {
+      "bytes": 366,
+      "name": "parameters.json",
+      "sha256": "c47a3d1bd62e5cf246375f9bbbfed1c4edaa9a4adb0b13d39c6d12d8da549c90"
+    },
+    {
+      "bytes": 21599,
+      "name": "rs_custom.xml",
+      "sha256": "257ecf33dfdbdf24f2bac784cfc2611ca33a36f48f78556d57354048569d9b11"
+    }
+  ],
+  "manifest_version": 1,
+  "mode": "rate",
+  "moves": {
+    "commit": "2c4cd1ab31b53bc9731492544fcbd0a6e47b970a",
+    "default_db": "movesdb20241112"
+  },
+  "outputs": [
+    {
+      "bytes": 37747,
+      "name": "moveslog.txt.gz",
+      "sha256": "e447cc4b1d8033cddf7529e23ad9197791b319abb169729cdc0c43f5ba607860"
+    },
+    {
+      "bytes": 440,
+      "name": "movesrun.csv.gz",
+      "sha256": "5861c4c845eb950f2c08229980a1b0ef42451aabbdbb85436b436ce85f4310a1"
+    },
+    {
+      "bytes": 2134568,
+      "name": "rateperdistance.csv.gz",
+      "sha256": "37188935199b3a6096ab24558d4f7f6db372c49178cea81d5b186eba07cf7b56"
+    },
+    {
+      "bytes": 2162,
+      "name": "rateperhour.csv.gz",
+      "sha256": "817f871624de8c33f8439ed593e489e7c23cd2715f0c3e971f268fdff3b5b5e4"
+    },
+    {
+      "bytes": 167,
+      "name": "rateperprofile.csv.gz",
+      "sha256": "617e4aa222d002f5b1e76ee30e918d982d7ad0611dc581bd4b715a51a39d3dc3"
+    },
+    {
+      "bytes": 27382,
+      "name": "rateperstart.csv.gz",
+      "sha256": "d9870edc096dd8d57c17228f4bd3a28299b268ea9992f8344009d99691d55f27"
+    },
+    {
+      "bytes": 29459,
+      "name": "ratepervehicle.csv.gz",
+      "sha256": "4c69ee10cef7ee7e03cd7da12c99e6eb76ba8cc318a30dc48f2bce63f8878f46"
+    },
+    {
+      "bytes": 294668,
+      "name": "replication.tar.xz",
+      "sha256": "ef5a8d0ce18767688aa02c5bfc7d716ad40cabef5401cfc9cf7b6d2a307859a6"
+    },
+    {
+      "bytes": 1400,
+      "name": "startspervehicle.csv.gz",
+      "sha256": "0fa68702f0f05a49ca2b9988318187f8d3bcb9906f0ac55fc04c94e125d1782b"
+    }
+  ],
+  "run_id": null,
+  "runspec": {
+    "debug": false,
+    "geoaggregation": "county",
+    "geoid": "36109",
+    "mode": "rates",
+    "pollutants": [
+      2,
+      3,
+      31,
+      91,
+      33,
+      98,
+      90,
+      6,
+      5,
+      1,
+      100,
+      110,
+      118,
+      112,
+      119,
+      115,
+      106,
+      116,
+      107,
+      117
+    ],
+    "timeaggregation": "year",
+    "year": 2022
+  },
+  "started_at": "2026-11-21T03:40:14Z",
+  "status": "ok",
+  "stop_reason": "MOVES finished",
+  "timings": {
+    "adapt": 16,
+    "check_inputs": 0,
+    "db_create": 5,
+    "fetch": 2,
+    "importer": 17,
+    "moves": 1815,
+    "pack": 1,
+    "postprocess": 5
+  }
+}
