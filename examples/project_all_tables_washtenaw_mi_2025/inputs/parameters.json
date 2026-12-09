@@ -1,0 +1,12 @@
+{
+  "level": "project",
+  "geoid": "26161",
+  "year": 2025,
+  "month": 1,
+  "day": "weekday",
+  "hour": 9,
+  "pollutant": [
+    2
+  ],
+  "roadtypes": [1, 5]
+}

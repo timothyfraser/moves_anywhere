@@ -1,0 +1,10 @@
+file,key,column,rows,sum
+movesoutput.csv.gz,pollutantID=2,emissionQuant,201,28223.28314943984
+movesactivityoutput.csv.gz,activityTypeID=1,activity,17,1050.0002247095108
+movesactivityoutput.csv.gz,activityTypeID=3,activity,3,300.0003385543823
+movesactivityoutput.csv.gz,activityTypeID=4,activity,17,441.4290276616812
+movesactivityoutput.csv.gz,activityTypeID=6,activity,121,3600.001863002777
+movesactivityoutput.csv.gz,activityTypeID=7,activity,104,200.00022745132446
+movesactivityoutput.csv.gz,activityTypeID=13,activity,3,0.0
+movesactivityoutput.csv.gz,activityTypeID=14,activity,3,100.00001955032349
+movesactivityoutput.csv.gz,activityTypeID=15,activity,3,0.0

@@ -1,0 +1,8 @@
+linkID,countyID,zoneID,roadTypeID,linkLength,linkVolume,linkAvgSpeed,linkDescription,linkAvgGrade
+1,36109,361090,5,0.5,800,25,arterial 25 mph flat,0
+2,36109,361090,5,0.5,800,25,arterial 25 mph 4pct upgrade,4
+3,36109,361090,5,0.1,800,8,arterial queue 8 mph,0
+4,36109,361090,4,1,3000,55,freeway 55 mph,0
+5,36109,361090,5,0.5,800,25.59,arterial default speed,0
+6,36109,361090,5,0.5,800,21.3,arterial stop-and-go drive schedule,0
+7,36109,361090,1,0,0,0,parking lot and truck stop (off-network),0
