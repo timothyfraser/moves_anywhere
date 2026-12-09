@@ -47,7 +47,8 @@ rows = list(csv.DictReader(open("docs/input_tables.csv", encoding="utf-8")))
 hit = [r for r in rows if r.get("table", "").lower() == table]
 if not hit or "required_columns" not in hit[0]:
     sys.exit(0)   # table not listed there, or another layout: nothing to compare
-need = [c.lower() for c in re.split(r"[;| ,]+", hit[0]["required_columns"]) if c]
+req = re.sub(r"\([^)]*\)", " ", hit[0]["required_columns"])   # words in (...) are optional columns
+need = [c.lower() for c in re.split(r"[;| ,]+", req) if c]
 sys.exit(0 if all(c in header for c in need) else 1)
 PY
   fi

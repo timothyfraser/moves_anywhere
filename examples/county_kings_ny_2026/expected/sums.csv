@@ -1,4 +1,9 @@
 file,key,column,rows,sum
+data.csv.gz,,year,25356,51371256.0
+data.csv.gz,,geoid,25356,914007732.0
+data.csv.gz,,pollutant,25356,1883274.0
+data.csv.gz,,emissions,25356,437663067.6585175
+data.csv.gz,,by,25356,104716.0
 movesoutput.csv.gz,pollutantID=1,emissionQuant,420,739.2222135128045
 movesoutput.csv.gz,pollutantID=2,emissionQuant,420,15436.419762292766
 movesoutput.csv.gz,pollutantID=3,emissionQuant,420,1584.4669140256156

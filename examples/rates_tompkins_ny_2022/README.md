@@ -53,3 +53,7 @@ Each file is a table MOVES loaded in this run. The last column says whether a co
 | `zoneroadtype.csv` | 4 | no |
 
 To start from this example, copy a table marked yes from `tables/` into your inputs folder and edit it. Leave the rest out and they are filled in the same way again.
+
+## Expected results
+
+`expected/` holds the results and `sums.csv`, one row per file and key, so you can check a rerun. `expected/manifest.json` is the run manifest, documented in [`docs/RUN_MANIFEST.md`](../../docs/RUN_MANIFEST.md).
