@@ -9,31 +9,41 @@ This document summarizes MOVES input tables used in the MOVES County Data Manage
 
 The tables below summarise the MOVES input tables. <!-- source: docs/README_MOVES_inputs.md (the tables that follow) -->
 
+## Which tables your file changes
+
+The full list is [`input_tables.csv`](input_tables.csv): one row per table, with the columns each needs, what fills it when you give nothing, and whether a file you supply changes the run in release 3.2.0. `tests/test_input_tables.sh` checks that list against the code.
+
+- **Used:** most county tables, and all five project tables. Your file replaces the default.
+- **Dropped:** `starts`, `startshourfraction`, `startsperday` and `startsperdaypervehicle`. The log prints `imported custom table`, but the table is not written for MOVES, so the run is unchanged.
+- **Ignored:** `hotellinghoursperday`, `hotellinghourfraction`, `hotellingagefraction`, `hotellingmonthadjust`, and the other tables marked `no: ignored` in the list. Only `hotellingactivitydistribution` changes hotelling.
+
+A real run of `v3.2.0` with a `startsperdaypervehicle.csv` and a `hotellinghoursperday.csv` gave the same starts, idle hours and emissions as a run without them.
+
 ## Optional Tables for EPA MOVES's County Data Manager, *listed by MOVES Menu*
 
 | Topic | Table | Adjustment | Adaptation |
 |-------|-------|------------|------------|
 | **Menu: Starts** | | | |
-| Hourly Vehicle Starts | startsHourFraction | Filtered | Filter by dayID and hourID |
-| Annual Vehicle Starts | starts | Filtered | Filter by yearID |
-| Daily Vehicle Starts | startsPerDay | Filtered | Filter by dayID |
-| Daily Starts per Vehicle | StartsPerDayPerVehicle | Filtered | Filter by dayID |
-| Monthly Adjustment for Starts | startsMonthAdjust | Untouched | *Untouched* |
-| Age Adjustment for Starts | startsAgeAdjustment | Untouched | *Untouched* |
-| Operating Mode Distribution for Starts | startsOpModeDistribution | Filtered | Filter by opModeID, dayID, hourID |
+| Hourly Vehicle Starts | startsHourFraction | Filtered | Default filtered by dayID and hourID. A file you supply is dropped in 3.2.0. |
+| Annual Vehicle Starts | starts | Filtered | Default filtered by yearID. A file you supply is dropped in 3.2.0. |
+| Daily Vehicle Starts | startsPerDay | Filtered | Default filtered by dayID. A file you supply is dropped in 3.2.0. |
+| Daily Starts per Vehicle | startsPerDayPerVehicle | Filtered | Default filtered by dayID. A file you supply is dropped in 3.2.0. |
+| Monthly Adjustment for Starts | startsMonthAdjust | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
+| Age Adjustment for Starts | startsAgeAdjustment | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
+| Operating Mode Distribution for Starts | startsOpModeDistribution | Untouched | Your file is used as given; without one MOVES uses its default. |
 | **Menu: Hotelling** | | | |
 | Hotelling Activity by Zone | hotellingActivityDistribution | Filtered | Filter by zoneID |
-| Hours Spent Hotelling | hotellingHours | Untouched | *Untouched* |
-| Hourly Hotelling Fraction | hotellingHourFraction | Untouched | *Untouched* |
-| Age Distribution of Hotelling Vehicles | hotellingAgeFraction | Untouched | *Untouched* |
-| Monthly Adjustment for Hotelling | hotellingMonthAdjust | Untouched | *Untouched* |
+| Hours Spent Hotelling | hotellingHoursPerDay | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
+| Hourly Hotelling Fraction | hotellingHourFraction | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
+| Age Distribution of Hotelling Vehicles | hotellingAgeFraction | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
+| Monthly Adjustment for Hotelling | hotellingMonthAdjust | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
 | **Menu: Idling** | | | |
-| Total Fraction of Idling | totalIdleFraction | Filtered | Filter by idleRegionID, countyTypeID, monthID, dayID |
-| Model Year Groups for Idling | idleModelYearGrouping | Untouched | *Untouched* |
-| Monthly Adjustment for Idling | idleMonthAdjust | Untouched | *Untouched* |
-| Daily Adjustment for Idling | idleDayAdjust | Untouched | *Untouched* |
+| Total Fraction of Idling | totalIdleFraction | Untouched | Your file is used as given; without one MOVES uses its default. |
+| Model Year Groups for Idling | idleModelYearGrouping | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
+| Monthly Adjustment for Idling | idleMonthAdjust | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
+| Daily Adjustment for Idling | idleDayAdjust | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
 | **Menu: Retrofit Data** | | | |
-| On-Road Retrofit Information | onRoadRetrofit | Untouched | *Untouched* |
+| On-Road Retrofit Information | onRoadRetrofit | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
 
 
 ## User-Supplied Tables Required by EPA MOVES's County Data Manager, *listed by MOVES Menu*

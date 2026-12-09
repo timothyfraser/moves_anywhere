@@ -18,6 +18,7 @@ State and national runs are not supported. The [main README](../README.md#quick-
 | Guide | What it is for |
 |----|----|
 | [MOVES inputs](README_MOVES_inputs.md) | Which input tables MOVES needs, and how MOVES Anywhere adapts them. |
+| [Input tables list](input_tables.csv) | One row per input table: its columns, what fills it, and whether a file you supply changes the run. Checked against the code. |
 | [County runs](README_county_runs.md) | Every `parameters.json` key, the columns of `data.csv`, emission rates, and how to add your own input tables. |
 | [Project-scale runs](README_project_scale.md) | How to run individual road links and parking lots for one hour. |
 | [Project scale: design, assumptions and limits](PROJECT_SCALE_DESIGN.md) | What MOVES needs at each scale, what is filled in and from where, what was measured, and how it can be wrong. |
