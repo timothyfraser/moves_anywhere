@@ -36,3 +36,4 @@ runapikey.json
 moves_anywhere/tests/.work/
 # Python bytecode caches
 __pycache__/
+moves_anywhere/tests/skills/out/

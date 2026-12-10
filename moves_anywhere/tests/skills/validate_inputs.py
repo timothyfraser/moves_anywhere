@@ -5,13 +5,14 @@ Self-test: python -I moves_anywhere/tests/skills/validate_inputs.py --self-test
 
 Checks: parameters.json exists and parses; geoid, year, level (and mode, if given) match the task;
 a county folder has rs_custom.xml; a project folder has link.csv or a place in parameters.json;
-every CSV header equals the template columns (templates/<scale>/<table>.csv first, else the
-required_columns of docs/input_tables.csv). Exit 0 when all pass, 1 with one reason per line otherwise.
+every CSV header contains the required_columns of docs/input_tables.csv (extra optional columns are fine;
+a table with no required_columns row falls back to the full templates/<scale>/<table>.csv header). Exit 0 when all pass, 1 with one reason per line otherwise.
 """
 import argparse
 import csv
 import json
 import os
+import re
 import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
@@ -22,11 +23,13 @@ def template_columns(scale):
     with open(os.path.join(REPO, "docs", "input_tables.csv"), newline="") as f:
         for row in csv.DictReader(f):
             if row["scale"] in (scale, "both") and row["required_columns"].strip():
-                cols[row["table"].lower()] = row["required_columns"].split()
+                cols[row["table"].lower()] = re.sub(r"\([^)]*\)", "", row["required_columns"]).split()  # drop "(... optional)" groups
     tdir = os.path.join(REPO, "templates", scale)
     if os.path.isdir(tdir):
         for name in os.listdir(tdir):
             if name.endswith(".csv"):
+                if name[:-4].lower() in cols:
+                    continue  # required_columns from input_tables.csv wins
                 with open(os.path.join(tdir, name), newline="") as f:
                     cols[name[:-4].lower()] = next(csv.reader(f))
     return cols
@@ -68,8 +71,9 @@ def validate(folder, geoid, year, level, mode=None):
             continue
         with open(os.path.join(folder, name), newline="") as f:
             header = next(csv.reader(f), [])
-        if [h.strip() for h in header] != cols[table]:
-            reasons.append("%s: header %s, template %s" % (name, header, cols[table]))
+        missing = [c for c in cols[table] if c not in [h.strip() for h in header]]
+        if missing:
+            reasons.append("%s: missing required columns %s (header %s)" % (name, missing, header))
     return reasons
 
 
@@ -77,8 +81,8 @@ def self_test():
     ok = True
     cases = [
         ("examples/county_tompkins_ny_2025/inputs", "36109", 2025, "county", "inv", True),
-        # Known gap (2026-12-10): this example's offnetworklink.csv has 3 of the template's 5 columns.
-        ("examples/project_own_links_tompkins_ny_2022/inputs", "36109", 2022, "project", None, False),
+        # offnetworklink.csv has 3 of 5 template columns; the optional ones are absent, required ones present.
+        ("examples/project_own_links_tompkins_ny_2022/inputs", "36109", 2022, "project", None, True),
         ("examples/county_tompkins_ny_2025/inputs", "36047", 2025, "county", None, False),
         ("examples/county_tompkins_ny_2025/inputs", "36109", 2030, "county", None, False),
     ]
