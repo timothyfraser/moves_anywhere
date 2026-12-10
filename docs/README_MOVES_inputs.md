@@ -164,4 +164,6 @@ This section lists all MariaDB database tables that are accessed by the adapt fu
 
 ---
 
+NEI activity rules (vehicle counts, VMT, hotelling): [APPENDIX_NEI_ACTIVITY_RULES.md](APPENDIX_NEI_ACTIVITY_RULES.md).
+
 Back to the [index](README.md). Next: [The pipeline scripts](README_scripts.md).

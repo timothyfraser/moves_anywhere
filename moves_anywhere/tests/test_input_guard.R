@@ -1,7 +1,8 @@
 # test_input_guard.R ###########################################################
 #
 # What:      Offline test of the inputs-folder guard (check_input_files in scripts/adapt_functions.R).
-# Does:      An unknown name, a structural name and a user "_" file are refused; a finished rate folder, a finished
+# Does:      An unknown name, a structural name and a user "_" file are refused; a rerun after a failed run
+#            passes when its "_" files are in _written_by_image.txt; a finished rate folder, a finished
 #            project folder and every examples/ folder pass; ".csv.gz" is not matched as a csv; the allow-list matches
 #            docs/input_tables.csv.
 # Called by: moves_anywhere/tests/test_bad_table.sh and tests/run_gate.sh. Run from the repository root:
@@ -38,6 +39,18 @@ m = msg(check_input_files(folder(c("avft.csv", "county.csv"))))
 check(grepl("builds", m, fixed = TRUE), paste("unfinished folder with one structural file:", m))
 m = msg(check_input_files(folder(c("avft.csv", "_project_inputs.csv"))))
 check(grepl("rename it to project_inputs.csv", m, fixed = TRUE), paste("unfinished folder with _ file:", m))
+# Rerun after a failed or killed run: the image's own "_" files are listed in _written_by_image.txt and pass;
+# the list is written by import_table(save = TRUE) and county_note() themselves; an unlisted "_" file is refused
+d = folder(c("avft.csv", "sourcetypeyear.csv"))
+invisible(capture.output(import_table(data.frame(a = 1), "avft", .custom = "custom", save = TRUE, volume = d)))
+county_note(BUCKET = d, reset = TRUE); county_note("hotellinghoursperday", "national rate", "x", BUCKET = d)
+check(setequal(readLines(file.path(d, "_written_by_image.txt")), c("_avft.csv", "_county_inputs.csv")), "image list not written")
+check(!file.exists(file.path(d, "movesoutput.csv")), "failed-run folder must be unfinished")
+m = msg(check_input_files(d)); check(m == "no error", paste("rerun after failed run refused:", m))
+writeLines("a
+1", file.path(d, "_sourcetypeyear.csv"))
+m = msg(check_input_files(d))
+check(grepl("rename it to sourcetypeyear.csv", m, fixed = TRUE), paste("unlisted _ file after failed run:", m))
 # Every examples/ folder
 ex = list.dirs("examples", recursive = TRUE)
 ex = ex[basename(ex) == "inputs"]

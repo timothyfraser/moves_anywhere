@@ -101,6 +101,16 @@ adapt_user_table = function(tablename, .runspec = "EPA_MOVES_Model/rs_custom.xml
 #' Adapt every user-supplied table of the list
 #' @param .runspec path to the run's runspec (XML)
 adapt_user_tables = function(.runspec = "EPA_MOVES_Model/rs_custom.xml"){
-  for(tb in user_tables){ adapt_user_table(tb, .runspec = .runspec) }
-  invisible(NULL)
+  used = character(0)
+  for(tb in user_tables){ if(!is.null(adapt_user_table(tb, .runspec = .runspec))){ used = c(used, tb) } }
+  user_tables_state$used = used
+  invisible(used)
 }
+
+# Which tables this run took from the user (set by adapt_user_tables; read by later adapters, e.g. hotelling)
+user_tables_state = new.env()
+user_tables_state$used = character(0)
+
+#' Did adapt_user_tables use the user's own file for this table in this run?
+#' @param table MOVES table name
+user_table_used = function(table){ tolower(table) %in% user_tables_state$used }

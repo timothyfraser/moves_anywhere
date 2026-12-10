@@ -8,6 +8,8 @@
 - **One VMT form only (behaviour change).** A run with more than one of `sourcetypeyearvmt`, `sourcetypedayvmt`, `hpmsvtypeyear`, `hpmsvtypeday` now stops with `give one VMT table only; found ...`. Earlier releases picked one by priority and said nothing.
 - **Daily VMT reaches MOVES.** `_sourcetypedayvmt.csv` and `_hpmsvtypeday.csv` now have slots in `importer.xml` (part tags `SourceTypeDayVMT`, `HPMSVtypeDay` from MOVES's `VehicleTypeVMTImporter.java`). A project run with a daily VMT table stops with a plain message; daily VMT is for county runs.
 - **Input-file guard.** The run checks only its `inputs/` folder. A csv that is not an input table is refused, as is an image-built table (`zone.csv`) or a `_x.csv` you put there. A folder holding `movesoutput.csv` or `sums.csv` counts as a finished run and may keep them. See [troubleshooting](docs/README_troubleshooting.md).
+- **Reruns after a failed run.** The image lists each `_` file it writes in `inputs/_written_by_image.txt`. Rerunning the same folder after a failed or stopped run is allowed: listed `_` files pass the guard, unlisted ones are still refused.
+- **Hotelling hours from the NEI.** County runs fill `hotellinghoursperday` from the NEI hotelling rate times the run's own type-62 activity (settings `hotelling` and `hotelling_weight` in `parameters.json`). A `hotellinghoursperday.csv` you supply wins. Each choice is recorded in `inputs/_county_inputs.csv`.
 
 ## 3.2.0
 

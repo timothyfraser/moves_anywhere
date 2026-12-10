@@ -90,8 +90,10 @@ for(tb in user_tables){
 # Wrapper runs every table; two tables at once both land
 d = tempfile("ut_all_"); dir.create(file.path(d, "inputs"), recursive = TRUE)
 for(tb in c("idledayadjust", "startsmonthadjust")){ write_csv(make(tb), file.path(d, "inputs", paste0(tb, ".csv"))) }
-setwd(d); invisible(capture.output(adapt_user_tables(.runspec = runspec))); setwd(root)
-check(setequal(dir(file.path(d, "inputs"), pattern = "^_"), c("_idledayadjust.csv", "_startsmonthadjust.csv")), "adapt_user_tables did not write exactly the two files")
+setwd(d); invisible(capture.output(used <- adapt_user_tables(.runspec = runspec))); setwd(root)
+check(setequal(dir(file.path(d, "inputs"), pattern = "^_.*[.]csv$"), c("_idledayadjust.csv", "_startsmonthadjust.csv")), "adapt_user_tables did not write exactly the two files")
+check(setequal(used, c("idledayadjust", "startsmonthadjust")) && user_table_used("idledayadjust") && !user_table_used("hotellinghoursperday"), "adapt_user_tables result not recorded")
+check(setequal(readLines(file.path(d, "inputs", "_written_by_image.txt")), c("_idledayadjust.csv", "_startsmonthadjust.csv")), "image file list not written")
 
 # Refusal list: a listed table stops with its reason
 user_table_refusals = data.frame(table = "idledayadjust", reason = "MOVES says no", stringsAsFactors = FALSE)

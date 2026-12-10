@@ -40,6 +40,8 @@ Codes and names, and the three PM2.5 codes: [pollutant IDs](../../../docs/README
 
 The `custom_rs(.pollutants = ...)` call: [asking for fewer pollutants](../../../docs/README_county_runs.md#asking-for-fewer-pollutants).
 
+How NEI data fills vehicle counts, VMT and hotelling when no table is given: [NEI activity rules](../../../docs/APPENDIX_NEI_ACTIVITY_RULES.md).
+
 ## Do not
 
 Invent a table name or a column; tell a user a starts or hotelling table "worked" because the log says

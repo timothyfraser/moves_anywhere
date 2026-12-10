@@ -30,6 +30,29 @@ known_other_files = c("data.csv", "training.csv", "movesoutput.csv", "movesactiv
   "rateperhour.csv", "ratepervehicle.csv", "rateperdistance.csv", "rateperstart.csv", "startspervehicle.csv",
   "rateperprofile.csv", "movesrun.csv", "ledger.csv", "sums.csv", "link_sources.csv")
 
+# The list of "_" files the image itself wrote in this folder (read by check_input_files)
+image_files_list = "_written_by_image.txt"
+
+#' Record one "_" file the image wrote, so a rerun after a failed run is not refused by check_input_files
+#' @param name file name, e.g. "_sourcetypeyear.csv"
+#' @param BUCKET inputs folder
+note_image_file = function(name, BUCKET = "inputs"){
+  path = file.path(BUCKET, image_files_list)
+  name = basename(name)
+  have = if(file.exists(path)) readLines(path, warn = FALSE) else character(0)
+  if(!name %in% have){ cat(name, "
+", file = path, sep = "", append = TRUE) }
+  invisible(name)
+}
+
+#' The "_" files listed in _written_by_image.txt, lower case
+#' @param BUCKET inputs folder
+image_files = function(BUCKET = "inputs"){
+  path = file.path(BUCKET, image_files_list)
+  if(!file.exists(path)){ return(character(0)) }
+  tolower(trimws(readLines(path, warn = FALSE)))
+}
+
 #' Stop the run when the inputs folder holds a csv that MOVES Anywhere cannot use
 #' @param BUCKET inputs folder
 #' @return invisible character vector of the files checked
@@ -40,6 +63,9 @@ check_input_files = function(BUCKET = "inputs"){
   # A folder is finished only if it holds movesoutput.csv or sums.csv: then the image's own "_" files and
   # image-built tables are allowed. In an unfinished folder they are the user's, and are refused.
   finished = any(low %in% c("movesoutput.csv", "sums.csv"))
+  # A failed or killed run leaves the image's own "_" files behind; each is listed in _written_by_image.txt
+  # (note_image_file), so a rerun in the same folder is allowed. Unlisted "_" files are still refused.
+  written = image_files(BUCKET)
   for(k in seq_along(files)){
     f = files[k]; l = low[k]; tb = sub("[.]csv$", "", l)
     if(l %in% known_other_files || tb %in% input_table_names){ next }
@@ -48,7 +74,7 @@ check_input_files = function(BUCKET = "inputs"){
       stop(f, " is a table the image builds; remove this file.", call. = FALSE)
     }
     if(startsWith(tb, "_")){
-      if(finished){ next }
+      if(finished || l %in% written){ next }
       stop(f, " looks like an adapted table; rename it to ", sub("^_", "", tb), ".csv", call. = FALSE)
     }
     stop(f, " is not an input table MOVES Anywhere can use. See docs/input_tables.csv.", call. = FALSE)
@@ -110,7 +136,10 @@ import_table = function(data, tablename, .custom, adapt = FALSE, save = FALSE, v
       cat(paste0("\n---imported custom table:   ", tablename, counter(data)), "\n")
     }
     # Write to file, showing * to show that it is not custom
-    if(save == TRUE){ data %>% readr::write_csv(paste0(volume, "/_", tablename, ".csv"))    }
+    if(save == TRUE){
+      note_image_file(paste0("_", tablename, ".csv"), volume)
+      data %>% readr::write_csv(paste0(volume, "/_", tablename, ".csv"))
+    }
     
     # Disconnect from database
     # dbDisconnect(custom)
@@ -207,3 +236,23 @@ get_data = function(changes, .geoidchar = NULL){
 #   cat(output)
 # 
 # }
+
+#' Record where one county-run input came from: inputs/_county_inputs.csv (columns table, source, note)
+#' @param table the table filled in, e.g. "hotellinghoursperday"; NULL with reset = TRUE only clears the file
+#' @param source e.g. "user table", "MOVES default", "national rate", "county row"
+#' @param note one short phrase
+#' @param BUCKET inputs folder
+#' @param reset if TRUE, start the file again (the first call of a run)
+county_note = function(table = NULL, source = "", note = "", BUCKET = "inputs", reset = FALSE){
+  path = paste0(BUCKET, "/_county_inputs.csv")
+  if(reset == TRUE){ unlink(path, force = TRUE) }
+  if(is.null(table)){ return(invisible(NULL)) }
+  row = data.frame(table = table, source = source, note = note, stringsAsFactors = FALSE)
+  note_image_file(path, BUCKET)
+  if(!file.exists(path)){
+    readr::write_csv(row, path)
+  }else{
+    readr::write_csv(row, path, append = TRUE)
+  }
+  invisible(row)
+}
