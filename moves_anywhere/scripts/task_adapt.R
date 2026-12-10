@@ -186,6 +186,14 @@ run_adapter("roadtypedistribution", {
 })
 
 
+## USER TABLES (plain <table>.csv files without an adapter of their own) ###
+cat("\n\n---USER-SUPPLIED TABLES--------------------------\n")
+run_adapter("usertables", {
+  source("scripts/adapt_user_tables.R")
+  adapt_user_tables(.runspec = .runspec)
+})
+
+
 ## STARTS ##############################################
 cat("\n\n---STARTS TABLES-----------------------------\n")
 run_adapter("starts", {
