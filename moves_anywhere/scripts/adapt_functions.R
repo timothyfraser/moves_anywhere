@@ -12,10 +12,54 @@
 # Needs:     dplyr, stringr, readr, DBI, catr
 ###############################################################################
 
+# Guard for the inputs folder (F4): every *.csv must be a known input table or a known file of the image
+# Tables MOVES Anywhere can use (docs/input_tables.csv, county and project)
+input_table_names = c("avft", "avgspeeddistribution", "dayvmtfraction", "driveschedulesecondlink", "fuelformulation",
+  "fuelsupply", "fuelusagefraction", "hotellingactivitydistribution", "hotellingagefraction", "hotellinghourfraction",
+  "hotellinghoursperday", "hotellingmonthadjust", "hourvmtfraction", "hpmsvtypeday", "hpmsvtypeyear", "idledayadjust",
+  "idlemodelyeargrouping", "idlemonthadjust", "imcoverage", "link", "linksourcetypehour", "monthvmtfraction",
+  "offnetworklink", "onroadretrofit", "opmodedistribution", "roadtypedistribution", "sourcetypeagedistribution",
+  "sourcetypedayvmt", "sourcetypeyear", "sourcetypeyearvmt", "starts", "startsageadjustment", "startshourfraction",
+  "startsmonthadjust", "startsopmodedistribution", "startsperday", "startsperdaypervehicle", "totalidlefraction",
+  "zonemonthhour")
+# Tables the image builds itself; a user file of this name is not used
+structural_table_names = c("county", "state", "year", "zone", "zoneroadtype", "regioncounty", "idleregion",
+                           "opmodepolprocassoc", "pollutantprocessassoc")
+# Files the image or a run legitimately leaves in the folder
+known_other_files = c("data.csv", "training.csv", "movesoutput.csv", "movesactivityoutput.csv", "linkdata.csv",
+  "rateperhour.csv", "ratepervehicle.csv", "rateperdistance.csv", "rateperstart.csv", "startspervehicle.csv",
+  "rateperprofile.csv", "movesrun.csv", "ledger.csv", "sums.csv", "link_sources.csv")
+
+#' Stop the run when the inputs folder holds a csv that MOVES Anywhere cannot use
+#' @param BUCKET inputs folder
+#' @return invisible character vector of the files checked
+check_input_files = function(BUCKET = "inputs"){
+  files = dir(BUCKET, pattern = "[.]csv$", ignore.case = TRUE)
+  low = tolower(files)
+  # Only this run's inputs folder is scanned (never tables/ or expected/).
+  # A folder is finished only if it holds movesoutput.csv or sums.csv: then the image's own "_" files and
+  # image-built tables are allowed. In an unfinished folder they are the user's, and are refused.
+  finished = any(low %in% c("movesoutput.csv", "sums.csv"))
+  for(k in seq_along(files)){
+    f = files[k]; l = low[k]; tb = sub("[.]csv$", "", l)
+    if(l %in% known_other_files || tb %in% input_table_names){ next }
+    if(tb %in% structural_table_names){
+      if(finished){ next }
+      stop(f, " is a table the image builds; remove this file.", call. = FALSE)
+    }
+    if(startsWith(tb, "_")){
+      if(finished){ next }
+      stop(f, " looks like an adapted table; rename it to ", sub("^_", "", tb), ".csv", call. = FALSE)
+    }
+    stop(f, " is not an input table MOVES Anywhere can use. See docs/input_tables.csv.", call. = FALSE)
+  }
+  invisible(files)
+}
+
 # Function to get vector of custom input table names
 get_changes = function(BUCKET = "inputs"){
   # Grab csv files
-  csvs = dir(BUCKET, pattern = ".csv")
+  csvs = dir(BUCKET, pattern = "[.]csv$", ignore.case = TRUE)
   
   # Remove any of the output csvs, so we just have input csvs
   csvs = csvs[!csvs %in% c("data.csv", "training.csv", "movesoutput.csv", "movesactivityoutput.csv", "linkdata.csv")]
