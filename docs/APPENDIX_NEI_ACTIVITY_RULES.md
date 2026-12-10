@@ -51,7 +51,7 @@ Yes. `"hotelling": "default"` restores the 3.2.0 behaviour (MOVES's own rule).
 2017, 2020 and 2023.
 - **Why not 2014.** The 2014 hotelling file was built by a different method: state data and EPA defaults, cut
   by about a third for truck-stop parking. From 2017 on, EPA uses restricted-road long-haul miles × 0.00725.
-  - The 2014 national rate is 0.0088 hours per long-haul mile, about twice 2017 (0.0040), 2020 (0.0050) and
+  - The 2014 national rate is 0.0088 hours per long-haul mile, about twice 2017 (0.0040), 2020 (0.0051) and
     2023 (0.0045).
   - 1,255 of its 3,050 counties carry a zero beside non-zero truck miles.
   - Interpolating from 2014 to 2017 would show a fall in 2015 and 2016 that is a change of method, not of
@@ -94,7 +94,9 @@ The same way `get_vmt3` and `get_vehicles3` work (`adapt_from_nei.R:283-322`, `3
 relationship on the counties that have NEI data and apply it to the county that has none.
 - **For hotelling:** national rate = total hours ÷ total type-62 miles, both summed over the counties whose
   hotelling value is stated (B5). It is then applied to every county whose value is missing.
-- **Values (catdashboard `hot1_diag/hot3_national_rates.csv`):** 2017 0.00402, 2020 0.00501, 2023 0.00447 hours per long-haul mile.
+- **Values (`nei_hotelling.rds`, task G2):** 2017 0.004015, 2020 0.005087, 2023 0.004504 hours per long-haul mile.
+  - The 2020 value changed from 0.00501 (catdashboard `hot1_diag/hot3_national_rates.csv`): the 217 suspect zeros
+    of 2020 are now treated as missing (B6), so their miles no longer enter the denominator.
 
 **B9. At what breakdown? (Tim, 2026-12-10: as narrow as the data allows)**
 The NEI hotelling files carry fuel and process only:
