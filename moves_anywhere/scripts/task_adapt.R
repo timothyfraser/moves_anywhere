@@ -5,6 +5,7 @@
 #            functions in order on the runspec, from identifiers to climate. Each group runs
 #            inside run_adapter(): on an error it writes /cat/run/stop_reason ("adapt failed on
 #            <name>: <first error line>"), prints the full error, and exits with status 1.
+#            First it checks every csv in inputs/ (check_input_files).
 #            Project-scale runs (MOVES domain PROJECT) also run project_check and project_check_im,
 #            adapt the age distribution from env PROJECT_AGES (adapt_projectage.R), and delete the
 #            county-only tables _link, _linksourcetypehour, _driveschedulesecondlink, _offnetworklink,
@@ -103,6 +104,10 @@ if(is_project(.runspec)){
 ")
   run_adapter("project runspec", project_check(.runspec = .runspec, BUCKET = BUCKET))
 }
+
+# INPUT FILE GUARD ###############################
+# Stops on any csv that is not a known input table, a structural table, or an adapted "_" file (docs/input_tables.csv)
+run_adapter("input files", check_input_files(BUCKET))
 
 # IDENTIFIERS ####################################
 cat("\n\n---IDENTIFER TABLES----------------------\n")
