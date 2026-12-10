@@ -28,11 +28,19 @@ check(m == "no error", paste("csv.gz is not a csv and is not matched:", m))
 m = msg(check_input_files(folder(c("zone.csv", "county.csv"))))
 check(grepl("builds", m, fixed = TRUE), paste("two structural files only are still refused:", m))
 check(msg(check_input_files(folder(c("AVFT.CSV", "hotellinghoursperday.csv", "starts.csv", "data.csv", "ledger.csv")))) == "no error", "good names refused")
-# Finished folders: a rate run (sums.csv + image-built tables) and a project run (_project_inputs.csv)
+# Finished folders: movesoutput.csv or sums.csv marks a run that finished; image-built tables and "_" files are then allowed
 check(msg(check_input_files(folder(c("avft.csv", "zone.csv", "county.csv", "sums.csv", "rateperdistance.csv")))) == "no error", "finished rate folder refused")
-check(msg(check_input_files(folder(c("avft.csv", "state.csv", "link.csv", "_project_inputs.csv", "_county_inputs.csv")))) == "no error", "finished project folder refused")
+check(msg(check_input_files(folder(c("avft.csv", "state.csv", "link.csv", "movesoutput.csv", "_project_inputs.csv", "_county_inputs.csv")))) == "no error", "finished project folder refused")
+# Unfinished folder: one structural file is refused (no five-table heuristic), a "_" project note is refused
+m = msg(check_input_files(folder(c("avft.csv", "zone.csv", "county.csv", "state.csv", "year.csv", "regioncounty.csv"))))
+check(grepl("builds", m, fixed = TRUE), paste("unfinished folder with structural tables:", m))
+m = msg(check_input_files(folder(c("avft.csv", "county.csv"))))
+check(grepl("builds", m, fixed = TRUE), paste("unfinished folder with one structural file:", m))
+m = msg(check_input_files(folder(c("avft.csv", "_project_inputs.csv"))))
+check(grepl("rename it to project_inputs.csv", m, fixed = TRUE), paste("unfinished folder with _ file:", m))
 # Every examples/ folder
-ex = unique(dirname(list.files("examples", pattern = "[.]csv$", recursive = TRUE, full.names = TRUE)))
+ex = list.dirs("examples", recursive = TRUE)
+ex = ex[basename(ex) == "inputs"]
 check(length(ex) >= 6, "examples/ folders not found")
 for(d in ex){ m = msg(check_input_files(d)); check(m == "no error", paste(d, m)) }
 # The allow-list equals docs/input_tables.csv

@@ -28,8 +28,7 @@ structural_table_names = c("county", "state", "year", "zone", "zoneroadtype", "r
 # Files the image or a run legitimately leaves in the folder
 known_other_files = c("data.csv", "training.csv", "movesoutput.csv", "movesactivityoutput.csv", "linkdata.csv",
   "rateperhour.csv", "ratepervehicle.csv", "rateperdistance.csv", "rateperstart.csv", "startspervehicle.csv",
-  "rateperprofile.csv", "movesrun.csv", "ledger.csv", "sums.csv", "link_sources.csv",
-  "_project_inputs.csv", "_county_inputs.csv")
+  "rateperprofile.csv", "movesrun.csv", "ledger.csv", "sums.csv", "link_sources.csv")
 
 #' Stop the run when the inputs folder holds a csv that MOVES Anywhere cannot use
 #' @param BUCKET inputs folder
@@ -37,11 +36,10 @@ known_other_files = c("data.csv", "training.csv", "movesoutput.csv", "movesactiv
 check_input_files = function(BUCKET = "inputs"){
   files = dir(BUCKET, pattern = "[.]csv$", ignore.case = TRUE)
   low = tolower(files)
-  # A folder that already holds a run's own files (sums.csv or a _*_inputs.csv note) is a finished run being re-run:
-  # the image-built tables it holds are the image's own, not the user's
-  # (or a folder with five or more image-built tables, which no user supplies by hand: the examples' tables/ folders)
-  finished = any(low %in% c("sums.csv", "_project_inputs.csv", "_county_inputs.csv")) ||
-    sum(sub("[.]csv$", "", low) %in% structural_table_names) >= 5
+  # Only this run's inputs folder is scanned (never tables/ or expected/).
+  # A folder is finished only if it holds movesoutput.csv or sums.csv: then the image's own "_" files and
+  # image-built tables are allowed. In an unfinished folder they are the user's, and are refused.
+  finished = any(low %in% c("movesoutput.csv", "sums.csv"))
   for(k in seq_along(files)){
     f = files[k]; l = low[k]; tb = sub("[.]csv$", "", l)
     if(l %in% known_other_files || tb %in% input_table_names){ next }
@@ -50,6 +48,7 @@ check_input_files = function(BUCKET = "inputs"){
       stop(f, " is a table the image builds; remove this file.", call. = FALSE)
     }
     if(startsWith(tb, "_")){
+      if(finished){ next }
       stop(f, " looks like an adapted table; rename it to ", sub("^_", "", tb), ".csv", call. = FALSE)
     }
     stop(f, " is not an input table MOVES Anywhere can use. See docs/input_tables.csv.", call. = FALSE)
