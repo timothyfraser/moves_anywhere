@@ -163,3 +163,22 @@ get_data = function(changes, .geoidchar = NULL){
 #   cat(output)
 # 
 # }
+
+#' Record where one county-run input came from: inputs/_county_inputs.csv (columns table, source, note)
+#' @param table the table filled in, e.g. "hotellinghoursperday"; NULL with reset = TRUE only clears the file
+#' @param source e.g. "user table", "MOVES default", "national rate", "county row"
+#' @param note one short phrase
+#' @param BUCKET inputs folder
+#' @param reset if TRUE, start the file again (the first call of a run)
+county_note = function(table = NULL, source = "", note = "", BUCKET = "inputs", reset = FALSE){
+  path = paste0(BUCKET, "/_county_inputs.csv")
+  if(reset == TRUE){ unlink(path, force = TRUE) }
+  if(is.null(table)){ return(invisible(NULL)) }
+  row = data.frame(table = table, source = source, note = note, stringsAsFactors = FALSE)
+  if(!file.exists(path)){
+    readr::write_csv(row, path)
+  }else{
+    readr::write_csv(row, path, append = TRUE)
+  }
+  invisible(row)
+}

@@ -104,6 +104,9 @@ if(is_project(.runspec)){
   run_adapter("project runspec", project_check(.runspec = .runspec, BUCKET = BUCKET))
 }
 
+# County runs: start the list of inputs filled in by NEI or default (read by task_summarize.R)
+if(!is_project(.runspec)){ county_note(BUCKET = BUCKET, reset = TRUE) }
+
 # IDENTIFIERS ####################################
 cat("\n\n---IDENTIFER TABLES----------------------\n")
 run_adapter("adapt_ids", {
@@ -207,6 +210,9 @@ cat("\n\n---HOTELLING TABLES-----------------------\n")
 run_adapter("hotelling", {
   source("scripts/adapt_hotellingactivitydistribution.R")
   adapt_hotellingactivitydistribution(.runspec = .runspec)
+  source("scripts/adapt_from_nei.R")
+  source("scripts/adapt_hotellinghoursperday.R")
+  adapt_hotellinghoursperday(.runspec = .runspec, BUCKET = BUCKET)
 })
 
 
