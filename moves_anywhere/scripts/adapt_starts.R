@@ -6,7 +6,7 @@
 # Called by: task_adapt.R, step 6 of launch.sh
 # Reads:     EPA_MOVES_Model/rs_custom.xml (runspec); inputs/<table>.csv if provided, otherwise
 #            the <table> table in the runspec's default database (MariaDB)
-# Writes:    inputs/_<table>.csv for default tables only (custom tables are imported with save = FALSE)
+# Writes:    inputs/_<table>.csv for default and custom tables (save = TRUE; the adapters branch on is_custom, so a custom file is not overwritten)
 # Needs:     adapt_functions.R (get_changes, get_is_custom, get_data, import_table); catr, DBI, RMariaDB, dplyr, stringr, tidyr
 ###############################################################################
 
@@ -57,7 +57,7 @@ adapt_starts = function(.runspec = "EPA_MOVES_Model/rs_custom.xml"){
       mutate(isUserInput = "Y")
     
     # Import the table
-    import_table(data = data, tablename = f$changed, .custom = .custom, adapt = FALSE, save = FALSE, volume = BUCKET)
+    import_table(data = data, tablename = f$changed, .custom = .custom, adapt = FALSE, save = TRUE, volume = BUCKET)
     
     # If not provided, estimate a default
   }else if(!f$is_custom){
@@ -124,7 +124,7 @@ adapt_startshourfraction = function(.runspec = "EPA_MOVES_Model/rs_custom.xml"){
              allocationFraction = allocationfraction)
     
     # Import the table
-    import_table(data = data, tablename = f$changed, .custom = .custom, adapt = FALSE, save = FALSE, volume = BUCKET)
+    import_table(data = data, tablename = f$changed, .custom = .custom, adapt = FALSE, save = TRUE, volume = BUCKET)
     
     # If not provided, estimate a default
   }else if(!f$is_custom){
@@ -189,7 +189,7 @@ adapt_startsperday = function(.runspec = "EPA_MOVES_Model/rs_custom.xml"){
              startsPerDay = startsperday)
     
     # Import the table
-    import_table(data = data, tablename = f$changed, .custom = .custom, adapt = FALSE, save = FALSE, volume = BUCKET)
+    import_table(data = data, tablename = f$changed, .custom = .custom, adapt = FALSE, save = TRUE, volume = BUCKET)
     
     # If not provided, estimate a default
   }else if(!f$is_custom){
@@ -255,7 +255,7 @@ adapt_startsperdaypervehicle = function(.runspec = "EPA_MOVES_Model/rs_custom.xm
              startsPerDayPerVehicle = startsperdaypervehicle)
     
     # Import the table
-    import_table(data = data, tablename = f$changed, .custom = .custom, adapt = FALSE, save = FALSE, volume = BUCKET)
+    import_table(data = data, tablename = f$changed, .custom = .custom, adapt = FALSE, save = TRUE, volume = BUCKET)
     
     # If not provided, estimate a default
   }else if(!f$is_custom){

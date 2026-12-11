@@ -110,6 +110,18 @@ if(rs$mode == "inv"){
     }else{
       unlink(dpath, force = TRUE)
     }
+
+    # Inputs filled in by NEI or default, or supplied by the user (county_note)
+    cpath = paste0(FOLDER, "/_county_inputs.csv")
+    if(file.exists(dpath) && file.exists(cpath)){
+      cin = read_csv(cpath, show_col_types = FALSE)
+      if(nrow(cin) > 0){
+        write_lines(
+          x = c("", "Inputs filled in by NEI or default, or supplied by you:",
+                paste(cin[[1]], cin[[2]], cin[[3]], sep = " | ")),
+          file = dpath, append = TRUE)
+      }
+    }
   
   }
 }

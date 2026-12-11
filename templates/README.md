@@ -33,6 +33,22 @@ Files in `county/`, each with a header and two example rows. They replace the de
 | `avgspeeddistribution.csv` | Share of travel in each speed bin | `sourceTypeID`, `roadTypeID`, `hourDayID`, `avgSpeedBinID`, `avgSpeedFraction` |
 | `roadtypedistribution.csv` | Share of each vehicle type's travel by road type | `sourceTypeID`, `roadTypeID`, `roadTypeVMTFraction` |
 | `sourcetypeagedistribution.csv` | Share of each vehicle type by age | `sourceTypeID`, `yearID`, `ageID`, `ageFraction` |
+| `hotellinghoursperday.csv` | Hotelling hours per day by day type | `yearID`, `zoneID`, `dayID`, `hotellingHoursPerDay` |
+| `hotellinghourfraction.csv` | Share of hotelling by hour | `zoneID`, `dayID`, `hourID`, `hourFraction` |
+| `hotellingagefraction.csv` | Share of hotelling by vehicle age | `zoneID`, `ageID`, `ageFraction` |
+| `hotellingmonthadjust.csv` | Hotelling adjustment by month | `zoneID`, `monthID`, `monthAdjustment` |
+| `idledayadjust.csv` | Idle adjustment by day type | `sourceTypeID`, `dayID`, `idleDayAdjust` |
+| `idlemodelyeargrouping.csv` | Idle fraction by model-year group | `sourceTypeID`, `minModelYearID`, `maxModelYearID`, `totalIdleFraction` |
+| `idlemonthadjust.csv` | Idle adjustment by month | `sourceTypeID`, `monthID`, `idleMonthAdjust` |
+| `onroadretrofit.csv` | Retrofit programs (fractions of vehicles retrofitted) | `pollutantID`, `processID`, `fuelTypeID`, `sourceTypeID`, `retrofitYearID`, `beginModelYearID`, `endModelYearID`, `cumFractionRetrofit`, `retrofitEffectiveFraction` |
+| `startsageadjustment.csv` | Starts adjustment by vehicle age | `sourceTypeID`, `ageID`, `ageAdjustment` |
+| `startsmonthadjust.csv` | Starts adjustment by month | `monthID`, `sourceTypeID`, `monthAdjustment` |
+| `hpmsvtypeday.csv` | Daily VMT by HPMS vehicle group | `yearID`, `monthID`, `dayID`, `HPMSVtypeID`, `VMT` |
+| `sourcetypedayvmt.csv` | Daily VMT by vehicle type | `yearID`, `monthID`, `dayID`, `sourceTypeID`, `VMT` |
+| `starts.csv` | Engine starts by hour-day, month, age and vehicle type | `hourDayID`, `monthID`, `yearID`, `ageID`, `zoneID`, `sourceTypeID`, `starts`, `StartsCV`, `isUserInput` |
+| `startshourfraction.csv` | Share of starts by hour | `dayID`, `hourID`, `sourceTypeID`, `allocationFraction` |
+| `startsperday.csv` | Starts per day by vehicle type | `dayID`, `sourceTypeID`, `startsPerDay` |
+| `startsperdaypervehicle.csv` | Starts per day per vehicle | `dayID`, `sourceTypeID`, `startsPerDayPerVehicle` |
 
 ## Rules a new user hits first
 

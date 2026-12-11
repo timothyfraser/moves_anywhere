@@ -48,13 +48,20 @@ for fn in dict.fromkeys(calls):
     elif fn == "adapt_sourcetypeyear2":
         ts = ["sourcetypeyear"]
     else:
-        ts = [fn[len("adapt_"):]]
+        ts = [] if fn == "adapt_user_tables" else [fn[len("adapt_"):]]
     for t in ts:
         tables.add(t)
         adapter_of[t] = defs[fn]
         # a table is "dropped" when the adapter loads the user's file with save = FALSE
         if fn != "adapt_ids" and re.search(r'adapt = FALSE, save = FALSE', body[fn]):
             dropped.add(t)
+
+# adapt_user_tables reads the tables listed in its user_tables vector (one generic adapter, called once)
+if "adapt_user_tables" in calls:
+    ut = re.search(r'(?m)^user_tables\s*=\s*c\((.*?)\)', read("adapt_user_tables.R"), re.S)
+    for t in re.findall(r'"(\w+)"', ut.group(1)):
+        tables.add(t)
+        adapter_of[t] = "adapt_user_tables.R"
 
 # adapt_projectage is not an input table; it is not in `calls`' table set by design
 known = tables | slots
@@ -63,7 +70,7 @@ rows = list(csv.DictReader(open(csv_path, encoding="utf-8", newline="")))
 cols = ["table", "scale", "user_file_used", "filled_from_when_absent", "required_columns",
         "fractions_sum_to_one_by", "adapter_file", "guide_anchor"]
 errors = []
-if not rows or list(rows[0].keys()) != cols:
+if not rows or list(rows[0].keys()) not in (cols, cols + ["when_it_changes_results"]):
     errors.append("header must be: " + ",".join(cols))
 else:
     names = [r["table"] for r in rows]
@@ -81,7 +88,10 @@ else:
             want = "no: dropped" if t in dropped else "yes"
         else:
             want = "no: ignored"
-        if r["user_file_used"] != want:
+        got = r["user_file_used"]
+        if want == "no: ignored" and got.startswith("no: built by the image"):
+            got = want
+        if got != want:
             errors.append("%s: user_file_used is '%s' but the code says '%s'" % (t, r["user_file_used"], want))
         want_file = adapter_of.get(t, "importer.R")
         if r["adapter_file"] != want_file:

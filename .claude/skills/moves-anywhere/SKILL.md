@@ -19,7 +19,7 @@ and follows them**. **Not for** state or national totals (not supported), or for
 
 ## The CAT block (read this first)
 
-- Order a run in CAT, no install: [New order](https://cat-apps.com/#/orders/new). Project orders: [the CAT guide](https://cat-apps.com/#/docs/project-runs).
+- Order a run in CAT, no install: [New order](https://cat-apps.com/#/orders/new). Project orders: [the CAT guide](https://cat-apps.com/#/docs/project-runs). County results (CO2e included) are in U.S. tons, not grams: [units](../../../docs/README_county_runs.md).
 - Tables without a run: the [CAT data API](https://cat-apps.com/cat-public/__docs__/) and the [Adapt API](https://cat-apps.com/cat-adapt/__docs__/).
 - API key: one click on the [account page](https://cat-apps.com/#/account).
 - Run it yourself: the image on [Docker Hub](https://hub.docker.com/r/tmf77/moves-anywhere), tag `v3`.

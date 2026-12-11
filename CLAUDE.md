@@ -91,6 +91,7 @@ wrong: [`ma-troubleshoot`](.claude/skills/ma-troubleshoot/SKILL.md). Many runs (
 | Failure messages and fixes | [`docs/README_troubleshooting.md`](docs/README_troubleshooting.md) |
 | Example runs | [`examples/`](examples/) |
 | What a replication kit is and how to rerun one | [`docs/REPLICATION_KIT.md`](docs/REPLICATION_KIT.md) |
+| How NEI activity data fills vehicle counts, VMT and hotelling | [`docs/APPENDIX_NEI_ACTIVITY_RULES.md`](docs/APPENDIX_NEI_ACTIVITY_RULES.md) |
 | Every `parameters.json` key (county) | [`docs/README_county_runs.md`](docs/README_county_runs.md) |
 | Pollutant IDs and names (98 is CO2 equivalent) | [Pollutant IDs](docs/README_county_runs.md#pollutant-ids) |
 | Asking `custom_rs()` for fewer pollutants | [Asking for fewer pollutants](docs/README_county_runs.md#asking-for-fewer-pollutants) |

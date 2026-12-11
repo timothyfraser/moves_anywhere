@@ -215,6 +215,7 @@ project_read = function(table, .runspec = "EPA_MOVES_Model/rs_custom.xml", BUCKE
 project_note = function(item, source, detail = "", BUCKET = "inputs", reset = FALSE){
   path = paste0(BUCKET, "/_project_inputs.csv")
   row = data.frame(item = item, source = source, detail = detail, stringsAsFactors = FALSE)
+  if(exists("note_image_file", mode = "function")){ note_image_file(path, BUCKET) }
   if(reset == TRUE || !file.exists(path)){
     readr::write_csv(row, path)
   }else{

@@ -282,9 +282,18 @@
 		<vehicletypevmt>
 			<description><![CDATA[]]></description>
 			<parts>
+				<HPMSVtypeYear>
+				  <filename></filename>
+				</HPMSVtypeYear>
+				<HPMSVtypeDay>
+				  <filename></filename>
+				</HPMSVtypeDay>
 				<SourceTypeYearVMT>
 				  <filename></filename>
 				</SourceTypeYearVMT>
+				<SourceTypeDayVMT>
+				  <filename></filename>
+				</SourceTypeDayVMT>
 				<monthVMTFraction>
 				  <filename></filename>
 				</monthVMTFraction>
