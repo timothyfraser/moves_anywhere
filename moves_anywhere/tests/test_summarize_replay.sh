@@ -5,7 +5,7 @@
 # Does:      Copies each case into a fresh temp folder, runs only task_summarize.R in the image with this
 #            checkout's scripts/ mounted read-only over /cat/scripts, and checks exit code and diagnostics.txt.
 #            1. county run with no population rows (saved outputs): exit 0, two exact lines, population NA.
-#            2. county gold (inputs_ny): exit 0, CO2e 358162.4, population 62546.5.
+#            2. county gold (inputs_ny): exit 0, CO2e 358187.8 (regenerated with NEI hotelling gold, 2026-12-10), population 62546.5.
 #            3. project gold (inputs_project, its link.csv as _link.csv): exit 0, header line, one row per link.
 #            --prove also runs case 1 against the image's own script (no mount) and expects exit 1.
 # Called by: Developer tool. Not run by launch.sh.
@@ -68,13 +68,13 @@ check "case 1 (no population rows): exit 0" "[ $RC -eq 0 ]"
 check "case 1: diagnostics.txt is exactly the two expected lines" \
   "[ \"\$(tr -d '\r' < '$C1/diagnostics.txt' 2>/dev/null)\" = \"\$(printf 'CO2e Emissions (98): 43596021.3\nVehicle Population: NA')\" ]"
 
-# Case 2: county gold
+# Case 2: county gold (CO2e regenerated with NEI hotelling gold, 2026-12-10)
 C2="$TMP/c2"; mkdir -p "$C2"
 cp "$NY/rs_custom.xml" "$NY/movesoutput.csv" "$NY/movesactivityoutput.csv" "$C2/"
 run_summary c2 "$C2" 1
 check "case 2 (county gold): exit 0" "[ $RC -eq 0 ]"
-check "case 2: diagnostics.txt is CO2e 358162.4 and population 62546.5" \
-  "[ \"\$(tr -d '\r' < '$C2/diagnostics.txt' 2>/dev/null)\" = \"\$(printf 'CO2e Emissions (98): 358162.4\nVehicle Population: 62546.5')\" ]"
+check "case 2: diagnostics.txt is CO2e 358187.8 and population 62546.5" \
+  "[ \"\$(tr -d '\r' < '$C2/diagnostics.txt' 2>/dev/null)\" = \"\$(printf 'CO2e Emissions (98): 358187.8\nVehicle Population: 62546.5')\" ]"
 
 # Case 3: project gold (the run's _link.csv is the user's link.csv; no _project_inputs.csv needed)
 C3="$TMP/c3"; mkdir -p "$C3"
