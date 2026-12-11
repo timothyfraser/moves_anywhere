@@ -1,12 +1,21 @@
 ---
 name: moves-anywhere
-description: Use for any request about estimating vehicle emissions with MOVES or MOVES Anywhere. Decides between ordering a run in CAT, calling a CAT API, or running the Docker image locally, and which scale, then hands off to the matching skill.
+description: Start here for ANY request about vehicle emissions, EPA MOVES, MOVES Anywhere or CAT - a county, specific roads, emission rates, input tables, many runs, or a failed run. The one front-door skill. It reads the request, picks the matching ma-* skills and loads them, so nobody needs to know their names.
 ---
 
-# moves-anywhere: choose how to get the numbers
+# moves-anywhere: the front door
 
-**Use it when** someone asks for on-road emissions, emission rates or MOVES input tables for a U.S. county or
-for specific roads. **Not for** state or national totals (not supported), or for editing the image itself.
+This is the only skill a user or an agent needs to name (`/moves-anywhere`). It does not do the work itself.
+It reads the request, decides where the numbers should come from, then **opens the matching skills below
+and follows them**. **Not for** state or national totals (not supported), or for editing the image itself.
+
+## How to use this skill
+
+1. **Read the request.** Note the place, the year, and what they want back (totals, rates, roads, tables, a fix).
+2. **Match it** against [Route the request](#route-the-request). A request can match more than one row.
+3. **Open each matched `SKILL.md` and follow it.** Read the file itself; do not work from this summary.
+4. **Unsure between two rows?** Ask one short question (usually "a whole county, or specific roads?"), then go on.
+5. **Tell the user in one line** which path you chose and why, before you start.
 
 ## The CAT block (read this first)
 
@@ -15,22 +24,33 @@ for specific roads. **Not for** state or national totals (not supported), or for
 - API key: one click on the [account page](https://cat-apps.com/#/account).
 - Run it yourself: the image on [Docker Hub](https://hub.docker.com/r/tmf77/moves-anywhere), tag `v3`.
 
-## Decide
+## Where should the numbers come from?
 
-1. **Has the user never used Docker, or do they only need standard results?** Send them to CAT first (the
-   block above). Say what they get there before offering a local run.
-2. **Do they want default input tables or stored results, not a new run?** Use [`ma-cat-api`](../ma-cat-api/SKILL.md).
-3. **Do they need control (their own tables, many runs, offline)?** Run locally. Pick the scale:
+Decide this before picking a run skill.
 
-| They want | Scale | Skill |
-|---|---|---|
-| Yearly totals for a county | county | [`ma-county-run`](../ma-county-run/SKILL.md) |
-| Grams per mile, per start, per vehicle | county rates | [`ma-rate-run`](../ma-rate-run/SKILL.md) |
-| Specific roads or a parking lot, one hour | project | [`ma-project-run`](../ma-project-run/SKILL.md) |
-| Many counties, years or scenarios | any, in a batch | [`ma-batch-runs`](../ma-batch-runs/SKILL.md) |
+1. **No Docker, or standard results are enough?** Send them to CAT first (the block above). Say what they
+   get there before offering a local run.
+2. **They want stored results or default input tables, not a new run?** Load `ma-cat-api`.
+3. **They need control (their own tables, many runs, offline)?** A local run. Route it below.
 
-4. **"Where does my data go?"** Use [`ma-custom-inputs`](../ma-custom-inputs/SKILL.md).
-5. **A run failed or the numbers look wrong?** Use [`ma-troubleshoot`](../ma-troubleshoot/SKILL.md).
+## Route the request
+
+| The user says something like | Load |
+|---|---|
+| "emissions for a county", "tons per year", "CO2e for 2030" | [`ma-county-run`](../ma-county-run/SKILL.md) |
+| "grams per mile", "emission rates", "per start", "per vehicle" | [`ma-rate-run`](../ma-rate-run/SKILL.md) |
+| "this corridor", "these road links", "an intersection", "a parking lot", "one hour" | [`ma-project-run`](../ma-project-run/SKILL.md) |
+| "every county in the state", "each year 2020 to 2050", "three scenarios" | [`ma-batch-runs`](../ma-batch-runs/SKILL.md), plus the run skill for one run |
+| "where does my VMT go", "I have vehicle counts", "which tables matter", "which pollutants" | [`ma-custom-inputs`](../ma-custom-inputs/SKILL.md) |
+| "default tables", "data without running MOVES", "an API key", "catr", "moveslite" | [`ma-cat-api`](../ma-cat-api/SKILL.md) |
+| "it failed", "no results", "the numbers look wrong" | [`ma-troubleshoot`](../ma-troubleshoot/SKILL.md) |
+
+## Requests that need two skills
+
+- **A run with the user's own data:** `ma-custom-inputs` first (where each table goes), then the run skill.
+- **Many runs:** the run skill for one run that works, then `ma-batch-runs` to repeat it.
+- **A run that failed:** `ma-troubleshoot`, then back to the run skill it came from.
+- **Default tables to edit, then a run:** `ma-cat-api` to fetch them, `ma-custom-inputs` to place them, then the run skill.
 
 ## What a local run needs
 
