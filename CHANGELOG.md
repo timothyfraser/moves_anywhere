@@ -10,6 +10,7 @@
 - **Input-file guard.** The run checks only its `inputs/` folder. A csv that is not an input table is refused, as is an image-built table (`zone.csv`) or a `_x.csv` you put there. A folder holding `movesoutput.csv` or `sums.csv` counts as a finished run and may keep them. See [troubleshooting](docs/README_troubleshooting.md).
 - **Reruns after a failed run.** The image lists each `_` file it writes in `inputs/_written_by_image.txt`. Rerunning the same folder after a failed or stopped run is allowed: listed `_` files pass the guard, unlisted ones are still refused.
 - **Hotelling hours from the NEI.** County runs fill `hotellinghoursperday` from the NEI hotelling rate times the run's own type-62 activity (settings `hotelling` and `hotelling_weight` in `parameters.json`). A `hotellinghoursperday.csv` you supply wins. Each choice is recorded in `inputs/_county_inputs.csv`.
+- **Reference results regenerated (NEI hotelling).** The `inputs_ny` reference results (`data.csv`, `movesoutput.csv`, `movesactivityoutput.csv`) were regenerated from the 3.3.0 image because NEI hotelling now fills `hotellinghoursperday` for the Tompkins 2022 fixture; Tim signed off 2026-12-10. Hotelling and idle hours rise by 22.8 percent; county emissions move by 0.01 to 0.04 percent. Everything else is identical.
 
 ## 3.2.0
 
