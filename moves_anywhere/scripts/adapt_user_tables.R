@@ -104,7 +104,42 @@ adapt_user_tables = function(.runspec = "EPA_MOVES_Model/rs_custom.xml"){
   used = character(0)
   for(tb in user_tables){ if(!is.null(adapt_user_table(tb, .runspec = .runspec))){ used = c(used, tb) } }
   user_tables_state$used = used
+  user_table_warnings(.runspec = .runspec, used = used)
   invisible(used)
+}
+
+#' Notes about table combinations MOVES silently ignores (log lines and the county sidecar; never a stop)
+#' @param .runspec path to the run's runspec (XML)
+#' @param used tables adapt_user_tables took from the user
+#' @return the notes (character), invisibly
+user_table_warnings = function(.runspec = "EPA_MOVES_Model/rs_custom.xml", used = user_tables_state$used){
+  notes = character(0)
+  agg = tryCatch(as.character(catr::translate_rs(.runspec = .runspec)$timeaggregation), error = function(e) character(0))
+  if(length(agg) == 1 && tolower(agg) == "year"){
+    for(tb in intersect(c("hotellingmonthadjust", "startsmonthadjust"), used)){
+      notes = c(notes, paste0(tb, " has no effect when results are aggregated by year; MOVES resets it to 1 (PreAggYEAR.sql). Aggregate by month to use it."))
+    }
+    if("idlemonthadjust" %in% used){
+      notes = c(notes, "idlemonthadjust is averaged over the run's months when results are aggregated by year (PreAggYEAR.sql), so month-by-month shaping is lost. Aggregate by month to use it.")
+    }
+  }
+  files = tryCatch(get_changes("inputs"), error = function(e) NULL)
+  has = function(tb){ !is.null(files) && any(files$changed == tb) }
+  if(has("starts")){
+    others = c("startshourfraction", "startsperday", "startsperdaypervehicle", "startsageadjustment", "startsmonthadjust")
+    others = others[vapply(others, has, logical(1))]
+    if(length(others) > 0){
+      notes = c(notes, paste0("starts.csv replaces MOVES's starts calculation; ", paste(others, collapse = ", "), " ", if(length(others) == 1) "is" else "are", " not used."))
+    }
+  }
+  for(n in notes){
+    cat(paste0("
+---note: ", n), "
+")
+    tb = sub(" .*", "", n)
+    tryCatch(county_note(table = sub("[.]csv$", "", tb), source = "your file", note = n, BUCKET = "inputs"), error = function(e) NULL)
+  }
+  invisible(notes)
 }
 
 # Which tables this run took from the user (set by adapt_user_tables; read by later adapters, e.g. hotelling)

@@ -19,6 +19,31 @@ The full list is [`input_tables.csv`](input_tables.csv): one row per table, with
 
 A real run of `v3.2.0` with a `startsperdaypervehicle.csv` and a `hotellinghoursperday.csv` gave the same starts, idle hours and emissions as a run without them. See [troubleshooting](README_troubleshooting.md).
 
+## When a table changes results
+
+Read from the MOVES source in the `ma:3.3.0-rc` image (paths under `EPA_MOVES_Model/database/`). Every row of [`input_tables.csv`](input_tables.csv) links here.
+
+**Month tables need month results.** `hotellingmonthadjust` and `startsmonthadjust` change nothing when the run's time aggregation is `year` (the Tompkins example): MOVES resets them to 1 before it builds activity (`PreAggYEAR.sql:222-252`). Set `aggregateBy` and `outputtimestep` to Month. Measured on Tompkins with months 1 and 7: July/January starts 2.0000 for a 1.0/2.0 file, hotelling hours 3.0000 for a 1.0/3.0 file. The run prints a `---note:` line and `diagnostics.txt` repeats it.
+
+| Table | What MOVES does with it | Changes results when | Give it with |
+|---|---|---|---|
+| hotellinghoursperday | Sets the total hours (`AdjustHotelling.sql:16-65`) | Always | Nothing (replaces the NEI value) |
+| hotellinghourfraction | Rescales the hourly shape (`AdjustHotelling.sql:80-120`) | Always for shape; total only if fractions do not sum to 1 | Fractions summing to 1 per zone and day |
+| hotellingagefraction | Rescales the age mix (`AdjustHotelling.sql:132-170`) | Always for mix | Fractions summing to 1 per zone |
+| hotellingmonthadjust | Rescales by month (`AdjustHotelling.sql:184-232`) | Month or finer aggregation only | `aggregateBy` Month |
+| startsmonthadjust | Multiplier in the starts formula (`AdjustStarts.sql:117-137`) | Month or finer aggregation only, and no `starts.csv` | `aggregateBy` Month |
+| startsageadjustment | Reshapes the age mix of starts (`AdjustStarts.sql:77-115`) | Age mix only, never the total | Nothing |
+| startsperday | Replaces population x starts per vehicle (`AdjustStarts.sql:54-62`) | Always, unless `starts.csv` | Not with startsperdaypervehicle |
+| startsperdaypervehicle | Starts per day = population x this (`AdjustStarts.sql:64-69`) | Always, unless startsperday or `starts.csv` | Nothing |
+| startshourfraction | Hourly multiplier (`AdjustStarts.sql:129,136`) | Always | Fractions summing to 1 per source type and day |
+| starts | If it has rows, MOVES skips the whole starts calculation (`AdjustStarts.sql:26-40`) | Always (overrides) | Nothing; the five tables above are then unused |
+| idledayadjust | Multiplies totalIdleFraction by source type and day (`AdjustTotalIdleFraction.sql:44-47`); day shaping is collapsed to one day-weighted value in `PreAggMONTH.sql:552-563` | Off-network idle | Nothing |
+| idlemonthadjust | Multiplies totalIdleFraction by source type and month (`AdjustTotalIdleFraction.sql:39-42`) | Month aggregation for month shaping; at year it is averaged into monthID 0 (`PreAggYEAR.sql:461-471`), not set to 1 | `aggregateBy` Month |
+| idlemodelyeargrouping | With any rows, replaces the default totalIdleFraction by model-year range (`AdjustTotalIdleFraction.sql:16-36`) | Off-network idle | Rows for every source type and model year you need |
+| onroadretrofit | Read by the on-road retrofit control strategy (`OnRoadRetrofitStrategy.java`, started from `ExecutionRunSpec.java:366`) | Only when the runspec selects that strategy; the importer range-checks years 1990-2060 and fractions 0 to 1 (`OnRoadRetrofitImporter.sql`) | The retrofit strategy in `rs_custom.xml` |
+
+Not run by us: the idle tables and onroadretrofit are read from source only. No measured ratio yet; the retrofit table has no runspec switch in the shipped examples.
+
 ## Optional Tables for EPA MOVES's County Data Manager, *listed by MOVES Menu*
 
 | Topic | Table | Adjustment | Adaptation |

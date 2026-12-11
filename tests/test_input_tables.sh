@@ -63,7 +63,7 @@ rows = list(csv.DictReader(open(csv_path, encoding="utf-8", newline="")))
 cols = ["table", "scale", "user_file_used", "filled_from_when_absent", "required_columns",
         "fractions_sum_to_one_by", "adapter_file", "guide_anchor"]
 errors = []
-if not rows or list(rows[0].keys()) != cols:
+if not rows or list(rows[0].keys()) not in (cols, cols + ["when_it_changes_results"]):
     errors.append("header must be: " + ",".join(cols))
 else:
     names = [r["table"] for r in rows]

@@ -91,14 +91,45 @@ for(tb in user_tables){
 d = tempfile("ut_all_"); dir.create(file.path(d, "inputs"), recursive = TRUE)
 for(tb in c("idledayadjust", "startsmonthadjust")){ write_csv(make(tb), file.path(d, "inputs", paste0(tb, ".csv"))) }
 setwd(d); invisible(capture.output(used <- adapt_user_tables(.runspec = runspec))); setwd(root)
-check(setequal(dir(file.path(d, "inputs"), pattern = "^_.*[.]csv$"), c("_idledayadjust.csv", "_startsmonthadjust.csv")), "adapt_user_tables did not write exactly the two files")
+check(setequal(dir(file.path(d, "inputs"), pattern = "^_.*[.]csv$"), c("_idledayadjust.csv", "_startsmonthadjust.csv", "_county_inputs.csv")), "adapt_user_tables did not write exactly the two files (plus the county note sidecar)")
 check(setequal(used, c("idledayadjust", "startsmonthadjust")) && user_table_used("idledayadjust") && !user_table_used("hotellinghoursperday"), "adapt_user_tables result not recorded")
-check(setequal(readLines(file.path(d, "inputs", "_written_by_image.txt")), c("_idledayadjust.csv", "_startsmonthadjust.csv")), "image file list not written")
+check(setequal(readLines(file.path(d, "inputs", "_written_by_image.txt")), c("_idledayadjust.csv", "_startsmonthadjust.csv", "_county_inputs.csv")), "image file list not written")
 
 # Refusal list: a listed table stops with its reason
 user_table_refusals = data.frame(table = "idledayadjust", reason = "MOVES says no", stringsAsFactors = FALSE)
 r = run_in("idledayadjust", make("idledayadjust"))
 check(grepl("MOVES says no", r$msg), "refusal list not applied")
+
+# Warnings: month tables in a year-aggregated run; starts.csv with other starts tables
+rs_year = readLines(runspec, warn = FALSE)
+check(any(grepl('aggregateBy key="Year"', rs_year, ignore.case = TRUE)), "test runspec is not year-aggregated")
+run_warn = function(tbs, .rs){
+  d = tempfile("ut_w_"); dir.create(file.path(d, "inputs"), recursive = TRUE)
+  for(tb in tbs){ write_csv(make(tb), file.path(d, "inputs", paste0(tb, ".csv"))) }
+  setwd(d); on.exit(setwd(root))
+  log = capture.output(invisible(adapt_user_tables(.runspec = .rs)))
+  side = file.path(d, "inputs", "_county_inputs.csv")
+  list(log = log, side = if(file.exists(side)) read_csv(side, show_col_types = FALSE) else NULL)
+}
+r = run_warn(c("hotellingmonthadjust", "startsmonthadjust", "idlemonthadjust"), runspec)
+check(any(grepl("---note: hotellingmonthadjust has no effect when results are aggregated by year; MOVES resets it to 1 (PreAggYEAR.sql). Aggregate by month to use it.", r$log, fixed = TRUE)), "year warning for hotellingmonthadjust missing")
+check(any(grepl("---note: startsmonthadjust has no effect", r$log, fixed = TRUE)), "year warning for startsmonthadjust missing")
+check(any(grepl("---note: idlemonthadjust is averaged", r$log, fixed = TRUE)), "year note for idlemonthadjust missing")
+check(!is.null(r$side) && sum(grepl("aggregated by year|averaged over", r$side$note)) == 3, "year notes not in the county sidecar")
+rs_month = tempfile(fileext = ".xml")
+writeLines(sub('aggregateBy key="Year"', 'aggregateBy key="Month"', sub('outputtimestep value="Year"', 'outputtimestep value="Month"', sub('units="Years"', 'units="Months"', rs_year, ignore.case = TRUE), ignore.case = TRUE), ignore.case = TRUE), rs_month)
+r = run_warn(c("hotellingmonthadjust", "startsmonthadjust"), rs_month)
+check(!any(grepl("---note:", r$log)), "month-aggregated run got a month-table note")
+r = run_warn(c("startsmonthadjust"), runspec)
+r$log = NULL
+d = tempfile("ut_s_"); dir.create(file.path(d, "inputs"), recursive = TRUE)
+for(tb in c("starts", "startsperday", "startshourfraction")){ write_csv(data.frame(zoneID = 361090, x = 1), file.path(d, "inputs", paste0(tb, ".csv"))) }
+setwd(d); log = capture.output(notes <- user_table_warnings(.runspec = runspec, used = character(0))); setwd(root)
+check(any(grepl("---note: starts.csv replaces MOVES's starts calculation; startshourfraction, startsperday are not used.", log, fixed = TRUE)) || any(grepl("---note: starts.csv replaces MOVES's starts calculation; startsperday, startshourfraction are not used.", log, fixed = TRUE)), "starts.csv warning missing")
+d = tempfile("ut_s2_"); dir.create(file.path(d, "inputs"), recursive = TRUE)
+write_csv(data.frame(zoneID = 361090, x = 1), file.path(d, "inputs", "starts.csv"))
+setwd(d); log = capture.output(user_table_warnings(.runspec = runspec, used = character(0))); setwd(root)
+check(!any(grepl("---note:", log)), "starts.csv alone got a note")
 
 setwd(root)
 if(length(failures) > 0){
