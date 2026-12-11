@@ -209,7 +209,8 @@ Guides: [project-scale runs](docs/README_project_scale.md) and [building links f
 ## Working with an AI agent
 
 -   Point your coding agent at [`CLAUDE.md`](CLAUDE.md) first; other agents start at [`AGENTS.md`](AGENTS.md).
--   Eight skills in [`.claude/skills/`](.claude/skills/) cover choosing a run, county, rate and project runs, batches of many runs, your own tables, the CAT APIs and troubleshooting.
+-   **One place to start:** the [`moves-anywhere`](.claude/skills/moves-anywhere/SKILL.md) skill (`/moves-anywhere`). Ask it anything; it loads whichever of the other skills fit.
+-   You never need the other names. Behind it, seven skills in [`.claude/skills/`](.claude/skills/) cover county, rate and project runs, batches of many runs, your own tables, the CAT APIs and troubleshooting.
 -   They send a planner with no input tables to CAT first: [order a run](https://cat-apps.com/#/orders/new), no install.
 -   Every public address they use is listed in [`docs/links.csv`](docs/links.csv).
 -   `bash tests/test_agent_files.sh` checks them.

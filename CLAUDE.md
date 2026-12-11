@@ -1,7 +1,8 @@
 # MOVES Anywhere: notes for AI agents
 
-Read this first. Then pick a skill in [`.claude/skills/`](.claude/skills/). Every fact has one home, listed at the
-end; link to it, do not copy it.
+Read this first. Then load one skill, the front door: [`moves-anywhere`](.claude/skills/moves-anywhere/SKILL.md).
+It reads the user's request and loads the other skills for you; you do not pick among them yourself. Every fact
+has one home, listed at the end; link to it, do not copy it.
 
 - [Do you need to run MOVES yourself?](#do-you-need-to-run-moves-yourself)
 - [The repository](#the-repository)
@@ -34,7 +35,7 @@ Usually not. Start here, in this order, for a planner with no input tables:
 4. **Run it yourself** for more control: the image is on [Docker Hub](https://hub.docker.com/r/tmf77/moves-anywhere)
    as `tmf77/moves-anywhere:v3`. Follow the [README quick start](README.md#quick-start).
 
-Skill for this choice: [`moves-anywhere`](.claude/skills/moves-anywhere/SKILL.md).
+The front-door skill makes this choice and every later one: [`moves-anywhere`](.claude/skills/moves-anywhere/SKILL.md).
 
 ## The repository
 
@@ -47,7 +48,7 @@ Skill for this choice: [`moves-anywhere`](.claude/skills/moves-anywhere/SKILL.md
 | [`docs/`](docs/README.md) | The guides; start at the index |
 | [`templates/`](templates/) | Blank input tables with two example rows each |
 | [`examples/`](examples/) | Finished example runs made by `v3.2.0`, inputs and results |
-| [`.claude/skills/`](.claude/skills/) | The skills below |
+| [`.claude/skills/`](.claude/skills/) | The skills: one front door (`moves-anywhere`) and the seven it loads |
 | [`tests/`](tests/) | Checks for these files (`tests/test_agent_files.sh`) |
 
 ## Four kinds of run, and the skill for each

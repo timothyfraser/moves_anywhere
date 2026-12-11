@@ -4,7 +4,8 @@
 # Checks: skill front matter has name and description; every relative link resolves; every image tag cited is
 # a tag named in docs/PINS_v3.md; every http(s) address is listed in docs/links.csv; no paragraph over 400
 # characters; AGENTS.md mentions CLAUDE.md; each SKILL.md is under 150 lines; CLAUDE.md is under 200 lines;
-# the run command the skills repeat still appears in README.md.
+# the run command the skills repeat still appears in README.md; the front-door skill (moves-anywhere) links
+# every other skill, and CLAUDE.md, AGENTS.md and README.md each name it as the place to start.
 set -u
 cd "$(dirname "$0")/.."
 
@@ -78,6 +79,17 @@ PY
 python3 -I .github/scripts/check_paragraphs.py $FILES || fail=1
 
 grep -q "CLAUDE.md" AGENTS.md || bad "AGENTS.md does not mention CLAUDE.md"
+
+# One front door: moves-anywhere must link every other skill, and the three entry files must point at it.
+FRONT=.claude/skills/moves-anywhere/SKILL.md
+for d in .claude/skills/*/; do
+  s=$(basename "$d"); [ "$s" = "moves-anywhere" ] && continue
+  grep -q "(../$s/SKILL.md)" "$FRONT" || bad "front door does not link $s"
+done
+for f in CLAUDE.md AGENTS.md README.md; do
+  grep -q "skills/moves-anywhere/SKILL.md" "$f" || bad "$f does not name the front-door skill"
+done
+grep -qi "front door" CLAUDE.md || bad "CLAUDE.md does not call moves-anywhere the front door"
 
 n=$(ls .claude/skills/*/SKILL.md | wc -l)
 [ "$n" -eq 8 ] || bad "expected 8 skills, found $n"
