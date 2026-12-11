@@ -49,10 +49,10 @@ Not run by us: the idle tables and onroadretrofit are read from source only. No 
 | Topic | Table | Adjustment | Adaptation |
 |-------|-------|------------|------------|
 | **Menu: Starts** | | | |
-| Hourly Vehicle Starts | startsHourFraction | Filtered | Default filtered by dayID and hourID. A file you supply is dropped in 3.2.0. |
-| Annual Vehicle Starts | starts | Filtered | Default filtered by yearID. A file you supply is dropped in 3.2.0. |
-| Daily Vehicle Starts | startsPerDay | Filtered | Default filtered by dayID. A file you supply is dropped in 3.2.0. |
-| Daily Starts per Vehicle | startsPerDayPerVehicle | Filtered | Default filtered by dayID. A file you supply is dropped in 3.2.0. |
+| Hourly Vehicle Starts | startsHourFraction | Filtered | Default filtered by dayID and hourID.. |
+| Annual Vehicle Starts | starts | Filtered | Default filtered by yearID.. |
+| Daily Vehicle Starts | startsPerDay | Filtered | Default filtered by dayID.. |
+| Daily Starts per Vehicle | startsPerDayPerVehicle | Filtered | Default filtered by dayID.. |
 | Monthly Adjustment for Starts | startsMonthAdjust | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
 | Age Adjustment for Starts | startsAgeAdjustment | Untouched | MOVES default. A file you supply is ignored in 3.2.0. |
 | Operating Mode Distribution for Starts | startsOpModeDistribution | Untouched | Your file is used as given; without one MOVES uses its default. |

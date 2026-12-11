@@ -38,9 +38,7 @@ The adapter messages (`imported custom table`, `adapted default table`) go to th
 
 ## Situations with no message
 
-**My starts or hotelling table had no effect.** In release 3.2.0 a file for `starts`, `startshourfraction`, `startsperday` or `startsperdaypervehicle` is read and then dropped, although the log prints `imported custom table`.
-
-Files for `hotellinghoursperday`, `hotellinghourfraction`, `hotellingagefraction` and `hotellingmonthadjust` are never read. Only `hotellingactivitydistribution` changes hotelling. The full list is [`input_tables.csv`](input_tables.csv).
+**My starts or hotelling table had no effect.** In release 3.3.0 a file for any of the four starts tables and the hotelling and idle tables is used (the log says `imported custom table`). In 3.2.0 the starts files were read and then dropped, and four hotelling tables were never read. If a table still has no effect, see its row in [`input_tables.csv`](input_tables.csv): what is filled when it is absent, and when it changes results.
 
 **Docker cannot find my folder on Windows.** In Git Bash, a path that starts with `/` is rewritten into a Windows path, and that breaks the part after the colon in `-v`. Put `MSYS_NO_PATHCONV=1` in front of the `docker run` line, and give the host folder as `C:/...`.
 
