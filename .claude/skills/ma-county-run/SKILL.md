@@ -11,8 +11,8 @@ or states and the nation (not supported).
 
 ## The CAT block
 
-- No install needed: order the same run in CAT at [New order](https://cat-apps.com/#/orders/new).
-- Stored county results: the [CAT data API](https://cat-apps.com/cat-public/__docs__/). Key: [account page](https://cat-apps.com/#/account).
+- No install needed: order the same run in CAT at [New order](https://cat-apps.com/orders/new).
+- Stored county results: the [CAT data API](https://cat-apps.com/cat-public/__docs__/). Key: [account page](https://cat-apps.com/account).
 - The image: [Docker Hub](https://hub.docker.com/r/tmf77/moves-anywhere), tag `v3`.
 
 ## Steps

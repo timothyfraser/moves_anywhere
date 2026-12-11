@@ -91,6 +91,11 @@ for f in CLAUDE.md AGENTS.md README.md; do
 done
 grep -qi "front door" CLAUDE.md || bad "CLAUDE.md does not call moves-anywhere the front door"
 
+# No hash-style CAT links: use path addresses (https://cat-apps.com/orders/new, not /#/orders/new).
+for f in $FILES README.md docs/links.csv; do
+  grep -q "cat-apps.com/#/" "$f" && bad "$f has a hash-style CAT link (cat-apps.com/#/); use a path address"
+done
+
 n=$(ls .claude/skills/*/SKILL.md | wc -l)
 [ "$n" -eq 8 ] || bad "expected 8 skills, found $n"
 

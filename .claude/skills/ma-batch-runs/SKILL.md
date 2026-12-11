@@ -11,7 +11,7 @@ place under different scenarios. **Not for** a single run (use the skill for its
 
 ## First: does CAT already do this?
 
-Standard county runs need no local batch. Each can be ordered in CAT at [New order](https://cat-apps.com/#/orders/new),
+Standard county runs need no local batch. Each can be ordered in CAT at [New order](https://cat-apps.com/orders/new),
 and stored county results come from the [CAT data API](https://cat-apps.com/cat-public/__docs__/). Run a local
 batch only when the user needs their own tables, scenarios, or many runs CAT does not already hold.
 

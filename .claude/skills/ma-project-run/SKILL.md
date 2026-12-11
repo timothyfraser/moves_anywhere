@@ -10,9 +10,9 @@ description: Use to run MOVES Anywhere at project scale (beta) - specific road l
 
 ## The CAT block
 
-- No install needed: order a project run in CAT at [New order](https://cat-apps.com/#/orders/new), guided by
-  [the CAT guide](https://cat-apps.com/#/docs/project-runs). CAT draws links on a map for you.
-- Default tables for any county and hour: [`ma-cat-api`](../ma-cat-api/SKILL.md). Key: [account page](https://cat-apps.com/#/account).
+- No install needed: order a project run in CAT at [New order](https://cat-apps.com/orders/new), guided by
+  [the CAT guide](https://cat-apps.com/docs/project-runs). CAT draws links on a map for you.
+- Default tables for any county and hour: [`ma-cat-api`](../ma-cat-api/SKILL.md). Key: [account page](https://cat-apps.com/account).
 - The image: [Docker Hub](https://hub.docker.com/r/tmf77/moves-anywhere), tag `v3`.
 
 ## Two ways in

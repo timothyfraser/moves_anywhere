@@ -58,7 +58,7 @@ To check the links before MOVES runs, use `links.sh`. The keys are listed in [Pr
 
 ### Drawing the box
 
-This repository has no map for drawing a box. CAT's project order has one: find the place on the map, drag the box, and preview the links before you order ([the CAT guide](https://cat-apps.com/#/docs/project-runs)). A local run takes the box only as text, `"west,south,east,north"` in decimal degrees, in `place` or `--place`.
+This repository has no map for drawing a box. CAT's project order has one: find the place on the map, drag the box, and preview the links before you order ([the CAT guide](https://cat-apps.com/docs/project-runs)). A local run takes the box only as text, `"west,south,east,north"` in decimal degrees, in `place` or `--place`.
 
 Docker must be installed and running. When the command ends it returns an exit code: 0 means links were written, 2 a usage error or a missing input, and 3 that Docker is missing or not running. If the builder refuses (for example, too many links), it prints one line starting `links:` and writes the same line to `link_summary.txt`.
 
