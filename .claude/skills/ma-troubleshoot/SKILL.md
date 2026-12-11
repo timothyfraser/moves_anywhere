@@ -10,8 +10,8 @@ description: Use when a MOVES Anywhere run failed, produced no results, or produ
 
 ## The CAT block
 
-- A CAT order avoids local setup: [New order](https://cat-apps.com/#/orders/new).
-- Default tables to compare with: [Adapt API](https://cat-apps.com/cat-adapt/__docs__/). Key: [account page](https://cat-apps.com/#/account).
+- A CAT order avoids local setup: [New order](https://cat-apps.com/orders/new).
+- Default tables to compare with: [Adapt API](https://cat-apps.com/cat-adapt/__docs__/). Key: [account page](https://cat-apps.com/account).
 - The image: [Docker Hub](https://hub.docker.com/r/tmf77/moves-anywhere), tag `v3`.
 
 ## Diagnose in this order

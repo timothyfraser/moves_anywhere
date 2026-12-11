@@ -1,9 +1,9 @@
 url,what_it_is,last_checked
 https://cat-apps.com/,CAT home page,2026-12-08
-https://cat-apps.com/#/orders/new,CAT: order a county or project run (sign in first),2026-12-08
-https://cat-apps.com/#/docs/project-runs,CAT guide: how to order a project run,2026-12-08
-https://cat-apps.com/#/account,CAT account page: create an API key,2026-12-08
-https://cat-apps.com/#/api-docs,CAT API pages,2026-12-08
+https://cat-apps.com/orders/new,CAT: order a county or project run (sign in first),2026-12-08
+https://cat-apps.com/docs/project-runs,CAT guide: how to order a project run,2026-12-08
+https://cat-apps.com/account,CAT account page: create an API key,2026-12-08
+https://cat-apps.com/api-docs,CAT API pages,2026-12-08
 https://cat-apps.com/cat-public/__docs__/,CAT data API: reference page,2026-12-08
 https://cat-apps.com/cat-public/moveslite/v1/retrieve_data/?geoid=36109&pollutant=98&aggregation=16&var=vmt&var=vehicles,CAT data API: a worked moveslite address (Tompkins County NY),2026-12-08
 https://cat-apps.com/cat-adapt/__docs__/,Adapt API: reference page and the list of tables (public; no key),2026-12-08
