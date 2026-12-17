@@ -12,6 +12,11 @@
 - **Hotelling hours from the NEI.** County runs fill `hotellinghoursperday` from the NEI hotelling rate times the run's own type-62 activity (settings `hotelling` and `hotelling_weight` in `parameters.json`). A `hotellinghoursperday.csv` you supply wins. Each choice is recorded in `inputs/_county_inputs.csv`.
 - **Reference results regenerated (NEI hotelling).** The `inputs_ny` reference results (`data.csv`, `movesoutput.csv`, `movesactivityoutput.csv`) were regenerated from the 3.3.0 image because NEI hotelling now fills `hotellinghoursperday` for the Tompkins 2022 fixture; Tim signed off 2026-12-10. Hotelling and idle hours rise by 22.8 percent; county emissions move by up to 0.09 percent (NOx 0.06). Everything else is identical.
 
+### Agent skills and guides
+
+- **Eight Claude Code skills.** The [`moves-anywhere`](.claude/skills/moves-anywhere/SKILL.md) skill (`/moves-anywhere`) is the one place to start: it reads the request and loads whichever of the other seven fit (county, rate and project runs, batches of many runs, your own tables, the CAT APIs, troubleshooting). [`CLAUDE.md`](CLAUDE.md) is the entry point for Claude Code and [`AGENTS.md`](AGENTS.md) for other agents. `bash tests/test_agent_files.sh` checks them.
+- **New guides.** [Troubleshooting](docs/README_troubleshooting.md) lists failure messages and fixes. [`docs/input_tables.csv`](docs/input_tables.csv) is one list of the input tables, checked against the code. The [county runs guide](docs/README_county_runs.md) covers county runs with emission rates.
+
 ## 3.2.0
 
 Adds project-scale runs (beta): emissions on individual road links and parking lots for one hour. Guide: [docs/README_project_scale.md](docs/README_project_scale.md).
