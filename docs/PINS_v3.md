@@ -39,6 +39,10 @@ v3 changes how the image is built (MOVES pinned and compiled at build time, no G
 
 MOVES debug data is a run-time switch (`"debug": true` in `parameters.json`), not a build argument. v2 applied the `keepDebugData = true` edit on every run, so v2 always kept debug data.
 
+## 3.3.0
+
+Pins are unchanged in 3.3.0: `git diff v3.2.0 -- moves_anywhere/Dockerfile` shows only the version string, the description label and a comment line; the scripts change, not the toolchain.
+
 ## 3.2.0
 
 Pins are unchanged in 3.2.0: R, the R packages, MOVES (commit `2c4cd1ab...`), Go, rclone and Ant are as in 3.1.0 (`git diff v3.1.0 -- moves_anywhere/Dockerfile` shows only the version string, the description label and a comment line).
