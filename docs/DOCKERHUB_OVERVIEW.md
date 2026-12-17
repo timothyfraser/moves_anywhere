@@ -13,11 +13,13 @@ Lead developer: **Tim Fraser** (Cornell University), with H. Oliver Gao, Gao Lab
 | Plain MOVES | MOVES Anywhere |
 |---|---|
 | Install MOVES, Java and a MariaDB database server, then load EPA's default database | `docker pull`; no MOVES install, no database server, no cloud account |
-| Supply every county input table yourself | Give the tables you have; the rest are filled in from the county's data and MOVES defaults |
+| Supply every county input table yourself | Give the tables you have: every table MOVES accepts is used, and the rest are filled in from the county's data and MOVES defaults |
+| Find hotelling hours for long-haul trucks | Filled in from the NEI for the county's own truck activity |
 | Write the run file (runspec) by hand | One R call writes it (`catr::custom_rs()`) |
 | Read raw MOVES output tables | Get `data.csv`: emissions and activity in one tidy table, in U.S. tons, miles and hours |
 | Keep your own notes on what you ran | Every run writes a manifest (status, versions, a checksum per file) and a replication kit that reruns on stock MOVES |
 | Draw road links for a project run | Give a box on a map; the link builder makes the links from federal road and elevation data |
+| Learn all of the above | Ask your AI agent: the repository ships Claude Code skills that pick the right run and set it up |
 
 ## Start here
 
@@ -42,6 +44,12 @@ The [quick start](https://github.com/timothyfraser/moves_anywhere#quick-start) h
 
 State and national runs are not supported.
 
+## New in 3.3.0
+
+- Every input table you supply now reaches MOVES, including the starts tables and daily VMT; a file the image cannot use stops the run before MOVES starts.
+- Hotelling hours for long-haul trucks come from the NEI by default (`"hotelling": "default"` keeps the 3.2.0 behaviour).
+- Eight agent skills in the [repository](https://github.com/timothyfraser/moves_anywhere/tree/main/.claude/skills): ask for "emissions for a county" or "grams per mile" and the `moves-anywhere` skill routes you to the right run.
+
 ## How it is checked
 
 - EPA MOVES 5 is pinned to one commit and compiled into the image; the same inputs give the same numbers.
@@ -50,6 +58,6 @@ State and national runs are not supported.
 
 ## Tags
 
-- `v3` = `v3.2` = `v3.2.0`: current release (digest `sha256:3509df74aafd5164cfe3ac2afdf2f3f0c07c34c320f35ad9dc3ccbfe120d20c9`).
-- `v3.1` / `v3.1.0`: security release of 3.0. `v3.0.0` and `v2`: older releases, unchanged.
+- `v3` = `v3.3` = `v3.3.0`: current release (digest `sha256:292fd422c1b70f31384f6393358c29ed55a32b3c4405b144f0e7a798da799f1a`).
+- `v3.2` / `v3.2.0`: previous release, adds project-scale runs. `v3.1` / `v3.1.0`: security release of 3.0. `v3.0.0` and `v2`: older releases, unchanged.
 - Built for `linux/amd64`. Apache License 2.0.
