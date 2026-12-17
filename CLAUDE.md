@@ -78,6 +78,7 @@ wrong: [`ma-troubleshoot`](.claude/skills/ma-troubleshoot/SKILL.md). Many runs (
   their table was used.
 - Name the image by its tag (`v3`, `v3.2.0`). The digest lives only in [`docs/PINS_v3.md`](docs/PINS_v3.md).
 - Every web address you give a user must be in [`docs/links.csv`](docs/links.csv).
+- **CAT links are path addresses** (`https://cat-apps.com/about`), never `#/`; why, and the grep to run before every commit: [lab rule `cat-links.md`](https://github.com/FRASER-LABS/research-mcp/blob/main/.claude/skills/superagent/cat-links.md).
 
 ## Where each fact lives
 
