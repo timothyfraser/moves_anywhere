@@ -78,6 +78,7 @@ wrong: [`ma-troubleshoot`](.claude/skills/ma-troubleshoot/SKILL.md). Many runs (
   their table was used.
 - Name the image by its tag (`v3`, `v3.2.0`). The digest lives only in [`docs/PINS_v3.md`](docs/PINS_v3.md).
 - Every web address you give a user must be in [`docs/links.csv`](docs/links.csv).
+- **CAT links are path addresses** (`https://cat-apps.com/about`), never `#/`. The `#/` form only works on the Posit Connect host agents test against; never copy it into a file. Before every commit: `git diff --cached -U0 | grep -nE '^\+.*(cat-apps\.com|/cat(-dev)?)/#/'` must print nothing; `tests/test_agent_files.sh` also fails on `cat-apps.com/#/`.
 
 ## Where each fact lives
 
