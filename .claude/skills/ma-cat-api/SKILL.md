@@ -10,8 +10,8 @@ with their own tables ([`moves-anywhere`](../moves-anywhere/SKILL.md)).
 
 ## The CAT block
 
-- Order a run instead: [New order](https://cat-apps.com/#/orders/new).
-- All CAT API pages: [API pages](https://cat-apps.com/#/api-docs). Key: one click on the [account page](https://cat-apps.com/#/account).
+- Order a run instead: [New order](https://cat-apps.com/orders/new).
+- All CAT API pages: [API pages](https://cat-apps.com/api-docs). Key: one click on the [account page](https://cat-apps.com/account).
 - The image: [Docker Hub](https://hub.docker.com/r/tmf77/moves-anywhere), tag `v3`.
 
 ## CAT's Adapt API: default input tables for any county
