@@ -76,6 +76,9 @@ link_default_mix = function(roadtypes, spec, BUCKET = "inputs", .runspec = "EPA_
     error = function(e){
       # Only "not found" becomes this advice; any other error (a malformed file) is passed on as it is
       if(grepl("no sourcetypeyearvmt table found", conditionMessage(e), fixed = TRUE)){
+        if(any(file.exists(file.path(BUCKET, c("sourcetypedayvmt.csv", "hpmsvtypeday.csv"))))){
+          stop("a project run needs yearly VMT (sourcetypeyearvmt.csv) for the default vehicle mix; daily VMT tables are for county runs only. Give sourcetypeyearvmt.csv or linksourcetypehour.csv")
+        }
         stop("default vehicle mix needs sourcetypeyearvmt; give linksourcetypehour.csv")
       }
       stop(e)

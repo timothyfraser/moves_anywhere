@@ -27,6 +27,11 @@ check() { if eval "$2"; then echo "PASS  $1"; else echo "FAIL  $1"; FAILS=$((FAI
 
 for f in "$REPO"/moves_anywhere/scripts/*.sh; do sed -i 's/\r$//' "$f"; done
 
+# 0. The offline guard test (unknown name, structural name, user _ file, finished folders, examples/) ####
+mkdir -p "$REPO/moves_anywhere/tests/.work"
+Rscript moves_anywhere/tests/test_input_guard.R > "$REPO/moves_anywhere/tests/.work/guard.log" 2>&1
+check "input guard test passes (see moves_anywhere/tests/.work/guard.log)" 'grep -q "^PASS" "$REPO/moves_anywhere/tests/.work/guard.log"'
+
 # 1. Inputs: the 14 user tables + runspec + parameters, with one bad table ####
 rm -rf "$WORK"; mkdir -p "$WORK/in" "$WORK/out"
 for f in avft avgspeeddistribution dayvmtfraction fuelformulation fuelsupply fuelusagefraction \

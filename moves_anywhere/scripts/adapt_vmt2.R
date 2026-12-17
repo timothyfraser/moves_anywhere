@@ -1,8 +1,8 @@
 # adapt_vmt2.R ################################################################
 #
 # What:      VMT adapter: builds the VMT tables from NEI inputs.
-# Does:      This script's function picks from any of these 4 tables and selects the most appropriate, if multiple are provided.
-#            Only 1 of these 4 next tables can be uploaded at one time.
+# Does:      This script's function uses whichever of these 4 tables is provided.
+#            Only 1 of these 4 tables can be uploaded at one time; two or more stop the run with a message.
 #            - sourcetypedayvmt
 #            - hpmsvtypeday 
 #            - sourcetypeyearvmt 
@@ -55,27 +55,8 @@ adapt_vmt2 = function(.runspec = "EPA_MOVES_Model/rs_custom.xml"){
   
   # If multiple tables uploaded,  
   if(n_uploaded > 1){
-    # Warn the user - we can only use one.
-    cat(paste0("\n\n---WARNING: Multiple tables uploaded for section VEHICLE TYPE VMT when only 1 is allowed at a time. Overlapping tables: ", paste0(myitems, collapse = ", "), "\n"))
-    cat("\nWill prioritize tables in this order: sourcetypedayvmt, hpmsvtypeday, sourcetypeyearvmt, hpmsvtypeyear\n")
-    cat("\nIf this is a problem, remove the extra tables from inputs.\n\n")
-    
-    # We already uploaded the tables above, so we will DROP the less preferrable ones here.
-    # IF "sourcetypedayvmt" is available...
-    if("sourcetypedayvmt" %in% files$changed){
-      item_to_keep = "sourcetypedayvmt"
-      # OTHERWISE, if "hpmsvtypeday" is available...
-    }else if("hpmsvtypeday" %in% files$changed){
-      item_to_keep = "hpmsvtypeday"
-      # OTHERWISE, if "sourcetypeyearvmt" is available...
-    }else if("sourcetypeyearvmt" %in% files$changed){
-      item_to_keep = "sourcetypeyearvmt"
-      # OTHERWISE, if "hpmsvtypeyear" is available...
-    }else if("hpmsvtypeyear" %in% files$changed){ 
-      item_to_keep = "hpmsvtypeyear"
-    }
-    
-    # If one was updated, we'll use it.
+    # Stop: two VMT forms would be silently merged by priority, which hides the one the user meant.
+    stop("give one VMT table only; found ", paste0(myitems, collapse = ", "), ". Remove the others from inputs.", call. = FALSE)
   }else if(n_uploaded == 1){
     item_to_keep = myitems
     # If none were updated, we'll use this as our default

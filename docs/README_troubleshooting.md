@@ -19,6 +19,7 @@ The adapter messages (`imported custom table`, `adapted default table`) go to th
 | Message | Cause | Fix |
 |----|----|----|
 | `MOVES produced no results: see moveslog` | MOVES refused the run and still exited 0, so nothing was written. The usual cause is a project run file that breaks a rule, or a county run with no `parameters.json`. | Read the end of `moveslog.txt` for MOVES's first error, then fix that input. |
+| I gave a month table (`hotellingmonthadjust`, `startsmonthadjust`, `idlemonthadjust`) and nothing changed | The run aggregates results by year, and MOVES resets those tables to 1 (or averages them) before it builds activity (`PreAggYEAR.sql`). The log has a `---note:` line saying so. | Aggregate by month: `aggregateBy` and `outputtimestep` Month in `rs_custom.xml`. See [when a table changes results](README_MOVES_inputs.md#when-a-table-changes-results). |
 | `required output missing: data.csv.gz` | The run ended without its main result. MOVES's own log may also say `RoadTypeDistribution is empty`: a table you supplied has the wrong column names. | Check each file you supplied against the columns in [`input_tables.csv`](input_tables.csv). |
 | `more than one hour (` followed by the hours | A project run is exactly one hour, one day type and one month. | Set `beginhour` and `endhour` to the same hour in `rs_custom.xml`. See [project-scale runs](README_project_scale.md). |
 | `vehicle mix for link 1 sums to 0.9, not 1` | The rows of `linksourcetypehour.csv` for a link must add up to 1 (a tolerance of 0.0001). | Fix the shares for that link, or delete the file to use the default vehicle mix. |
@@ -27,14 +28,17 @@ The adapter messages (`imported custom table`, `adapted default table`) go to th
 | `parameters.json: rs_custom.xml disagrees on hour: run file 9, parameters.json 8` | Your `rs_custom.xml` and `parameters.json` name different values for the same setting. | Make them agree, or delete one. |
 | `modelscale must be Inv; rates are not supported` | A project run was asked for in rate mode. | Use an inventory run, or run rates at county scale. |
 | `request failed with status` followed by a number and a federal address | The federal road or elevation service did not answer. This is outside the image. | Try again later. A link whose grade came out as 0 is noted as `request failed twice` or `elevation response unusable` in `diagnostics.txt`; rerun to get the real grade. |
+| `give one VMT table only; found sourcetypedayvmt, sourcetypeyearvmt. Remove the others from inputs.` | The inputs folder holds more than one VMT form (`sourcetypeyearvmt`, `sourcetypedayvmt`, `hpmsvtypeyear`, `hpmsvtypeday`). MOVES takes one; earlier releases picked one silently. | Keep the one you mean and remove the others. A daily form (`sourcetypedayvmt`, `hpmsvtypeday`) is for county runs only; a project run needs `sourcetypeyearvmt.csv`. |
+| `bogus.csv is not an input table MOVES Anywhere can use. See docs/input_tables.csv.` | The inputs folder holds a csv that is neither one of the 40 input tables nor a file the image writes. | Rename it to an input table name, or remove it. |
+| `zone.csv is a table the image builds; remove this file.` | The image builds `county`, `state`, `year`, `zone`, `zoneroadtype`, `regioncounty`, `idleregion`, `opmodepolprocassoc` and `pollutantprocessassoc` itself and ignores yours. | Remove the file. A folder that holds `movesoutput.csv` or `sums.csv` counts as a finished run and may keep them. |
+| `_avft.csv looks like an adapted table; rename it to avft.csv` | A file starting with `_` is one the image writes. A copy you put in `inputs/` used to be overwritten silently. | Rename it without the leading underscore, so the image uses it as your table. A `_` file the image wrote in an earlier, failed run is listed in `inputs/_written_by_image.txt` and is not refused. |
+| A table you supplied (starts, hotelling, idle, retrofit and the others in `docs/input_tables.csv`) seems ignored | Earlier releases did not carry every user table into the run. From 3.3.0 the image reads them and writes `_<table>.csv`. | Look for `---used your table:` in the log. |
 | `Too many counties selected`, or totals far too low | MOVES's own message. State and national runs are not supported. | Run each county on its own and add the results. |
 | `Too many hours selected` | MOVES's own message for a project run with more than one hour. | As for `more than one hour` above. |
 
 ## Situations with no message
 
-**My starts or hotelling table had no effect.** In release 3.2.0 a file for `starts`, `startshourfraction`, `startsperday` or `startsperdaypervehicle` is read and then dropped, although the log prints `imported custom table`.
-
-Files for `hotellinghoursperday`, `hotellinghourfraction`, `hotellingagefraction` and `hotellingmonthadjust` are never read. Only `hotellingactivitydistribution` changes hotelling. The full list is [`input_tables.csv`](input_tables.csv).
+**My starts or hotelling table had no effect.** In release 3.3.0 a file for any of the four starts tables and the hotelling and idle tables is used (the log says `imported custom table`). In 3.2.0 the starts files were read and then dropped, and four hotelling tables were never read. If a table still has no effect, see its row in [`input_tables.csv`](input_tables.csv): what is filled when it is absent, and when it changes results.
 
 **Docker cannot find my folder on Windows.** In Git Bash, a path that starts with `/` is rewritten into a Windows path, and that breaks the part after the colon in `-v`. Put `MSYS_NO_PATHCONV=1` in front of the `docker run` line, and give the host folder as `C:/...`.
 

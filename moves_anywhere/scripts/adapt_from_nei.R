@@ -5,7 +5,7 @@
 #            adapt_vehicles_from_nei, which return VMT and vehicle tables for a county-year.
 # Called by: task_adapt.R, step 6 of launch.sh (sourced; used by adapt_sourcetypeyear2.R
 #            and adapt_vmt2.R); also sourced by validate_adapt_from_nei.R
-# Reads:     scripts/reference/hpmsvtypeyear.csv, scripts/reference/sourcetypeyear.csv,
+# Reads:     scripts/reference/nei_hotelling.rds (get_hotelling), scripts/reference/hpmsvtypeyear.csv, scripts/reference/sourcetypeyear.csv,
 #            scripts/reference/nei_sourcetypeyearvmt.rds, scripts/reference/nei_sourcetypeyear.rds,
 #            scripts/projections.rds
 # Writes:    nothing (functions return data frames)
@@ -583,4 +583,38 @@ adapt_vehicles_from_nei = function(
 }
 
 
-
+#' @name get_hotelling
+#' @description
+#' Hotelling rate for a county-year from the NEI: hours per type-62 mile (or per type-62 vehicle).
+#' Sums the rate over fuel and process per NEI year (the G2 table already holds the rate each status asks for:
+#' a stated county's own, a stated zero's 0, a suspect zero's or missing county's national rate), then
+#' interpolates linearly between NEI years and holds the nearest NEI year outside them (no growth scaling).
+#' A county with no row at all uses the national rows (geoid "00000").
+#' @param .geoidchar 5-digit county geoid
+#' @param .year run year
+#' @param .weight "miles" (rate_per_mile) or "trucks" (rate_per_truck)
+#' @param path_nei_hotelling path to nei_hotelling.rds
+#' @return one-row tibble: rate, source ("county row", "stated zero", "national rate", "county row + national rate"),
+#'   years (e.g. "2017-2020", "2017 (held)", "2020")
+get_hotelling = function(.geoidchar, .year, .weight = "miles", path_nei_hotelling = "scripts/reference/nei_hotelling.rds"){
+  if(!.weight %in% c("miles", "trucks")){ stop("hotelling weight must be miles or trucks (found ", .weight, ")", call. = FALSE) }
+  col = if(.weight == "miles") "rate_per_mile" else "rate_per_truck"
+  d = readr::read_rds(path_nei_hotelling)
+  d = d[d$geoid == .geoidchar, , drop = FALSE]
+  absent = nrow(d) == 0
+  if(absent){ d = readr::read_rds(path_nei_hotelling); d = d[d$geoid == "00000", , drop = FALSE] }
+  yrs = sort(unique(d$year))
+  y = vapply(yrs, function(k) sum(d[[col]][d$year == k], na.rm = TRUE), numeric(1))
+  st = vapply(yrs, function(k) as.character(d$status[d$year == k][1]), character(1))
+  x = as.numeric(yrs)
+  xc = min(max(.year, min(x)), max(x))
+  rate = approxit(x, y, xc)
+  used = if(xc %in% x) xc else c(max(x[x < xc]), min(x[x > xc]))
+  label = if(.year != xc){ paste0(used, " (held)") }else if(length(used) == 2){ paste(used, collapse = "-") }else{ as.character(used) }
+  kinds = vapply(st[x %in% used], function(s){
+    if(absent || s %in% c("missing", "suspect_zero", "national")) "national rate"
+    else if(s == "stated_zero") "stated zero" else "county row"
+  }, character(1))
+  src = if(length(unique(kinds)) == 1) kinds[1] else "county row + national rate"
+  tibble::tibble(rate = rate, source = src, years = label)
+}

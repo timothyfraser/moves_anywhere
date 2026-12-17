@@ -24,7 +24,23 @@ county/sourcetypeyear=yearID,sourceTypeID,sourceTypePopulation
 county/sourcetypeyearvmt=yearID,sourceTypeID,VMT
 county/avgspeeddistribution=sourceTypeID,roadTypeID,hourDayID,avgSpeedBinID,avgSpeedFraction
 county/roadtypedistribution=sourceTypeID,roadTypeID,roadTypeVMTFraction
-county/sourcetypeagedistribution=sourceTypeID,yearID,ageID,ageFraction"
+county/sourcetypeagedistribution=sourceTypeID,yearID,ageID,ageFraction
+county/hotellinghoursperday=yearID,zoneID,dayID,hotellingHoursPerDay
+county/hotellinghourfraction=zoneID,dayID,hourID,hourFraction
+county/hotellingagefraction=zoneID,ageID,ageFraction
+county/hotellingmonthadjust=zoneID,monthID,monthAdjustment
+county/idledayadjust=sourceTypeID,dayID,idleDayAdjust
+county/idlemodelyeargrouping=sourceTypeID,minModelYearID,maxModelYearID,totalIdleFraction
+county/idlemonthadjust=sourceTypeID,monthID,idleMonthAdjust
+county/onroadretrofit=pollutantID,processID,fuelTypeID,sourceTypeID,retrofitYearID,beginModelYearID,endModelYearID,cumFractionRetrofit,retrofitEffectiveFraction
+county/startsageadjustment=sourceTypeID,ageID,ageAdjustment
+county/startsmonthadjust=monthID,sourceTypeID,monthAdjustment
+county/hpmsvtypeday=yearID,monthID,dayID,HPMSVtypeID,VMT
+county/sourcetypedayvmt=yearID,monthID,dayID,sourceTypeID,VMT
+county/starts=hourDayID,monthID,yearID,ageID,zoneID,sourceTypeID,starts,StartsCV,isUserInput
+county/startshourfraction=dayID,hourID,sourceTypeID,allocationFraction
+county/startsperday=dayID,sourceTypeID,startsPerDay
+county/startsperdaypervehicle=dayID,sourceTypeID,startsPerDayPerVehicle"
 
 while IFS='=' read -r path header; do
   f="templates/${path}.csv"

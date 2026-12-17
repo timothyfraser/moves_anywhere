@@ -165,6 +165,22 @@ create_importer = function(BUCKET = "/cat/inputs", SOURCE= "scripts", dir = "/ca
     imp$moves$importer$starts$parts$startsPerDayPerVehicle$filename = list(path)
   }
   
+  # Part tag names (case-insensitive in MOVES) come from TableFileLinkagePart.toXML (tag = getTableName()), and
+  # getTableName() in VehicleTypeVMTImporter.java (image tmf77/moves-anywhere:v3.2.0,
+  # /cat/EPA_MOVES_Model/gov/epa/otaq/moves/master/implementation/importers/): "HPMSVtypeYear" at line 635,
+  # "HPMSVtypeDay" at line 656, "SourceTypeYearVMT", "SourceTypeDayVMT"; constructor lines 975-995 under node "vehicletypevmt".
+  path = paste0(BUCKET, "/", "_hpmsvtypeday.csv")
+  if(file.exists(path)){
+    path = fix_path(path)
+    imp$moves$importer$vehicletypevmt$parts$HPMSVtypeDay$filename = list(path)
+  }
+
+  path = paste0(BUCKET, "/", "_sourcetypedayvmt.csv")
+  if(file.exists(path)){
+    path = fix_path(path)
+    imp$moves$importer$vehicletypevmt$parts$SourceTypeDayVMT$filename = list(path)
+  }
+
   path = paste0(BUCKET, "/", "_hpmsvtypeyear.csv")
   if(file.exists(path)){
     path = fix_path(path)
