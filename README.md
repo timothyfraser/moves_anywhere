@@ -10,9 +10,9 @@ The image is built for x86-64 (`linux/amd64`). It is tested on Linux and on Wind
 -   Contributors: Erin Murphy, Junna Chen, Mahak Bindal, Shungo Najima, Carl Closs
 -   Institution: Gao Labs @ Cornell University
 
-> **Image versions:** `tmf77/moves-anywhere:v3` (also `v3.2` and `v3.2.0`) is the current release (3.2.0), and
-> `run.sh` and `run.ps1` use it by default. 3.2.0 adds project-scale runs (beta). `v3.1.0`, `v3.0.0` and
-> `tmf77/moves-anywhere:v2` are the previous images and are unchanged. See the [changelog](CHANGELOG.md) for what changed.
+> **Image versions:** `tmf77/moves-anywhere:v3` (also `v3.3` and `v3.3.0`) is the current release (3.3.0), and
+> `run.sh` and `run.ps1` use it by default. 3.3.0 uses every input table you supply and fills hotelling hours from the NEI.
+> `v3.2.0`, `v3.1.0`, `v3.0.0` and `tmf77/moves-anywhere:v2` are the previous images and are unchanged. See the [changelog](CHANGELOG.md) for what changed.
 
 ## Contents
 
@@ -235,8 +235,9 @@ remotes::install_url("https://github.com/timothyfraser/moves_anywhere/raw/main/c
 
 | Image | Status | Notes |
 |----|----|----|
-| `tmf77/moves-anywhere:v3` (`v3.2`, `v3.2.0`) | Current release | `run.sh` and `run.ps1` use it by default. Adds project-scale runs (beta); see [version pins](docs/PINS_v3.md) and the [changelog](CHANGELOG.md). |
-| `tmf77/moves-anywhere:v3.1.0` (`v3.1`) | Previous release | Unchanged. |
+| `tmf77/moves-anywhere:v3` (`v3.3`, `v3.3.0`) | Current release | `run.sh` and `run.ps1` use it by default. Every input table you supply is used; hotelling hours from the NEI; see [version pins](docs/PINS_v3.md) and the [changelog](CHANGELOG.md). |
+| `tmf77/moves-anywhere:v3.2.0` (`v3.2`) | Previous release | Unchanged. Adds project-scale runs (beta). |
+| `tmf77/moves-anywhere:v3.1.0` (`v3.1`) | Older release | Unchanged. |
 | `tmf77/moves-anywhere:v3.0.0` | Older release | Unchanged. Same MOVES and scripts as 3.1.0; it still holds the Go 1.13 toolchain, Ubuntu's Ant and rclone, and the system Python packages that 3.1.0 removes or replaces. |
 | `tmf77/moves-anywhere:v2` | Older release | Unchanged; use it by setting `MOVES_IMAGE=tmf77/moves-anywhere:v2`. |
 
