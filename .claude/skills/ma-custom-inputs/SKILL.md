@@ -11,7 +11,7 @@ description: Use when the user asks where their own data goes (vehicle counts, V
 ## The CAT block
 
 - Default tables for any county, to edit and give back: the [Adapt API](https://cat-apps.com/cat-adapt/__docs__/) (no key); see [`ma-cat-api`](../ma-cat-api/SKILL.md).
-- CAT orders take uploaded tables too: [New order](https://cat-apps.com/#/orders/new). Key: [account page](https://cat-apps.com/#/account).
+- CAT orders take uploaded tables too: [New order](https://cat-apps.com/orders/new). Key: [account page](https://cat-apps.com/account).
 - The image: [Docker Hub](https://hub.docker.com/r/tmf77/moves-anywhere), tag `v3`.
 
 ## Steps

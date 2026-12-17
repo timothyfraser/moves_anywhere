@@ -26,12 +26,12 @@ CAT (Climate Action in Transportation, Cornell) runs this same image for you on 
 
 Usually not. Start here, in this order, for a planner with no input tables:
 
-1. **Order the run in CAT.** Sign in, then [New order](https://cat-apps.com/#/orders/new) (county or project).
-   CAT runs MOVES Anywhere and keeps the results. Project orders: [the CAT guide](https://cat-apps.com/#/docs/project-runs).
+1. **Order the run in CAT.** Sign in, then [New order](https://cat-apps.com/orders/new) (county or project).
+   CAT runs MOVES Anywhere and keeps the results. Project orders: [the CAT guide](https://cat-apps.com/docs/project-runs).
 2. **Get tables without a run.** CAT's [data API](https://cat-apps.com/cat-public/__docs__/) gives stored
    results; the [Adapt API](https://cat-apps.com/cat-adapt/__docs__/) gives the default input tables for any
    county, with no key. Skill: [`ma-cat-api`](.claude/skills/ma-cat-api/SKILL.md).
-3. **An API key** is one click on the [account page](https://cat-apps.com/#/account).
+3. **An API key** is one click on the [account page](https://cat-apps.com/account).
 4. **Run it yourself** for more control: the image is on [Docker Hub](https://hub.docker.com/r/tmf77/moves-anywhere)
    as `tmf77/moves-anywhere:v3`. Follow the [README quick start](README.md#quick-start).
 

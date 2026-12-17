@@ -10,8 +10,8 @@ description: Use to run MOVES Anywhere for county emission rates (per mile, per 
 
 ## The CAT block
 
-- Order runs in CAT at [New order](https://cat-apps.com/#/orders/new); stored results are on the
-  [CAT data API](https://cat-apps.com/cat-public/__docs__/). Key: [account page](https://cat-apps.com/#/account).
+- Order runs in CAT at [New order](https://cat-apps.com/orders/new); stored results are on the
+  [CAT data API](https://cat-apps.com/cat-public/__docs__/). Key: [account page](https://cat-apps.com/account).
 - The image: [Docker Hub](https://hub.docker.com/r/tmf77/moves-anywhere), tag `v3`.
 
 ## Steps
